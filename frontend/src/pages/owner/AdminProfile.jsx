@@ -78,38 +78,38 @@ export default function AdminProfile() {
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center py-24 min-h-[60vh] bg-sky-50/40">
-        <div className="w-8 h-8 border-3 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+      <div className="flex justify-center items-center py-24 min-h-[60vh] bg-slate-50/60">
+        <div className="w-8 h-8 border-3 border-neutral-900 border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
 
   return (
-    <div className="p-6 lg:p-10 max-w-4xl mx-auto space-y-8 animate-fadeIn font-sans antialiased text-slate-900 bg-sky-50/40 min-h-screen">
-      {/* BANNER HEADER - Disesuaikan persis dengan gaya visual biru terang */}
-      <div className="relative bg-gradient-to-r from-blue-700 to-blue-900 rounded-[2.5rem] p-8 lg:p-10 text-white shadow-xl overflow-hidden border border-blue-600/40 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-sky-400/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div className="p-6 lg:p-10 max-w-4xl mx-auto space-y-8 animate-fadeIn font-sans antialiased text-slate-900 bg-slate-50/60 min-h-screen">
+      {/* BANNER HEADER - Hitam elegan */}
+      <div className="relative bg-gradient-to-r from-neutral-900 via-zinc-900 to-black rounded-[2.5rem] p-8 lg:p-10 text-white shadow-xl overflow-hidden border border-neutral-800 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-neutral-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div className="space-y-3 relative z-10">
-          <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 px-3.5 py-1.5 rounded-full text-[11px] font-black text-sky-100 tracking-wider shadow-2xs">
-            <Sparkles className="w-3.5 h-3.5 animate-pulse text-sky-200" />
+          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-full text-[11px] font-black text-neutral-200 tracking-wider shadow-2xs">
+            <Sparkles className="w-3.5 h-3.5 animate-pulse text-neutral-300" />
             <span>Pengaturan Akun Personal</span>
           </div>
           <h1 className="text-3xl lg:text-4xl font-black tracking-tight text-white">
             Profil & Keamanan
           </h1>
-          <p className="text-xs lg:text-sm text-sky-100 font-medium max-w-md leading-relaxed">
+          <p className="text-xs lg:text-sm text-neutral-300 font-medium max-w-md leading-relaxed">
             Kelola informasi identitas akun kasir/admin Anda serta perbarui kata
             sandi untuk menjaga keamanan sistem POS.
           </p>
         </div>
-        <div className="relative z-10 flex items-center gap-4 bg-white/10 backdrop-blur-xl border border-white/20 p-4 rounded-3xl shadow-xl shrink-0">
-          <div className="w-12 h-12 rounded-2xl bg-white text-blue-900 border border-white/30 flex items-center justify-center font-black shadow-sm">
-            <User className="w-5 h-5 text-blue-600" />
+        <div className="relative z-10 flex items-center gap-4 bg-white/10 backdrop-blur-xl border border-white/15 p-4 rounded-3xl shadow-xl shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-white text-neutral-900 border border-white/30 flex items-center justify-center font-black shadow-sm">
+            <User className="w-5 h-5 text-neutral-900" />
           </div>
           <div>
-            <p className="text-[10px] text-sky-200 uppercase tracking-wider font-bold">
+            <p className="text-[10px] text-neutral-300 uppercase tracking-wider font-bold">
               Hak Akses
             </p>
             <p className="text-xs font-black text-white capitalize">
@@ -129,7 +129,7 @@ export default function AdminProfile() {
               </label>
               <div className="relative">
                 <span className="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
-                  <User className="w-4 h-4 text-blue-600" />
+                  <User className="w-4 h-4 text-neutral-800" />
                 </span>
                 <input
                   type="text"
@@ -138,7 +138,7 @@ export default function AdminProfile() {
                     setProfile({ ...profile, name: e.target.value })
                   }
                   required
-                  className="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-11 pr-4 py-3 font-semibold text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white transition"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-11 pr-4 py-3 font-semibold text-slate-900 focus:outline-none focus:border-neutral-900 focus:bg-white transition"
                   placeholder="Masukkan nama lengkap"
                 />
               </div>
@@ -150,7 +150,7 @@ export default function AdminProfile() {
               </label>
               <div className="relative">
                 <span className="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
-                  <ShieldCheck className="w-4 h-4 text-blue-600" />
+                  <ShieldCheck className="w-4 h-4 text-neutral-800" />
                 </span>
                 <input
                   type="text"
@@ -159,7 +159,7 @@ export default function AdminProfile() {
                     setProfile({ ...profile, username: e.target.value })
                   }
                   required
-                  className="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-11 pr-4 py-3 font-semibold text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white transition"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-11 pr-4 py-3 font-semibold text-slate-900 focus:outline-none focus:border-neutral-900 focus:bg-white transition"
                   placeholder="Masukkan username"
                 />
               </div>
@@ -168,7 +168,7 @@ export default function AdminProfile() {
 
           <div className="pt-4 border-t border-slate-100 space-y-4">
             <div className="flex items-center gap-2">
-              <KeyRound className="w-4 h-4 text-blue-600" />
+              <KeyRound className="w-4 h-4 text-neutral-800" />
               <h3 className="font-extrabold text-slate-900 text-sm">
                 Pembaruan Kata Sandi
               </h3>
@@ -181,14 +181,14 @@ export default function AdminProfile() {
                 </label>
                 <div className="relative">
                   <span className="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
-                    <Lock className="w-4 h-4 text-blue-600" />
+                    <Lock className="w-4 h-4 text-neutral-800" />
                   </span>
                   <input
                     type="password"
                     placeholder="Kosongkan jika tidak diubah"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-11 pr-4 py-3 font-semibold text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white transition"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-11 pr-4 py-3 font-semibold text-slate-900 focus:outline-none focus:border-neutral-900 focus:bg-white transition"
                   />
                 </div>
               </div>
@@ -199,7 +199,7 @@ export default function AdminProfile() {
                 </label>
                 <div className="relative">
                   <span className="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
-                    <Lock className="w-4 h-4 text-blue-600" />
+                    <Lock className="w-4 h-4 text-neutral-800" />
                   </span>
                   <input
                     type="password"
@@ -207,7 +207,7 @@ export default function AdminProfile() {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     disabled={!newPassword}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-11 pr-4 py-3 font-semibold text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white transition disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-11 pr-4 py-3 font-semibold text-slate-900 focus:outline-none focus:border-neutral-900 focus:bg-white transition disabled:opacity-50 disabled:cursor-not-allowed"
                   />
                 </div>
               </div>
@@ -218,12 +218,12 @@ export default function AdminProfile() {
             <button
               type="submit"
               disabled={updating}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3.5 rounded-2xl font-bold transition cursor-pointer shadow-lg shadow-blue-600/20 flex items-center justify-center gap-2 text-xs"
+              className="bg-neutral-900 hover:bg-black text-white px-8 py-3.5 rounded-2xl font-bold transition cursor-pointer shadow-lg shadow-neutral-900/20 flex items-center justify-center gap-2 text-xs"
             >
               {updating ? (
                 <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
               ) : (
-                <Save className="w-4 h-4 text-sky-200" />
+                <Save className="w-4 h-4 text-neutral-300" />
               )}
               <span>
                 {updating

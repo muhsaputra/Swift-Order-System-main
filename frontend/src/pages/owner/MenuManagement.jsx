@@ -499,9 +499,9 @@ export default function MenuManagement() {
   );
 
   return (
-    <div className="p-6 lg:p-10 space-y-8 max-w-7xl mx-auto font-sans antialiased text-neutral-100 bg-black min-h-screen">
-      {/* HIGH-LEVEL HERO BANNER - Tema Hitam */}
-      <div className="relative bg-gradient-to-r from-neutral-900 via-zinc-900 to-black rounded-[2.5rem] p-8 lg:p-10 text-white shadow-2xl overflow-hidden border border-neutral-800">
+    <div className="p-6 lg:p-10 space-y-8 max-w-7xl mx-auto font-sans antialiased text-slate-900 bg-slate-50/60 min-h-screen">
+      {/* HIGH-LEVEL HERO BANNER - Hitam elegan */}
+      <div className="relative bg-gradient-to-r from-neutral-900 via-zinc-900 to-black rounded-[2.5rem] p-8 lg:p-10 text-white shadow-xl overflow-hidden border border-neutral-800">
         <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
         <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-neutral-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -514,24 +514,24 @@ export default function MenuManagement() {
             <h1 className="text-3xl lg:text-4xl font-black tracking-tight text-white">
               Manajemen Menu & Promo
             </h1>
-            <p className="text-xs lg:text-sm text-neutral-400 font-medium max-w-2xl leading-relaxed">
+            <p className="text-xs lg:text-sm text-neutral-300 font-medium max-w-2xl leading-relaxed">
               Pusat kendali produk kuliner, pengaturan SKU, harga promosi
               massal, varian add-on modular, serta sinkronisasi otomatis stok
               bahan baku gudang (BOM).
             </p>
           </div>
 
-          <div className="flex items-center gap-3 bg-neutral-900/90 backdrop-blur-xl border border-neutral-800 p-4 rounded-3xl shadow-xl shrink-0">
-            <div className="w-12 h-12 rounded-2xl bg-neutral-800 text-white border border-neutral-700 flex items-center justify-center font-black shadow-sm">
-              <Layers className="w-5 h-5 text-white" />
+          <div className="flex items-center gap-3 bg-white/10 backdrop-blur-xl border border-white/15 p-4 rounded-3xl shadow-xl shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-white text-neutral-900 border border-white/30 flex items-center justify-center font-black shadow-sm">
+              <Layers className="w-5 h-5 text-neutral-900" />
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-wider text-neutral-400 font-bold">
+              <p className="text-[10px] uppercase tracking-wider text-neutral-300 font-bold">
                 Total Katalog Menu
               </p>
               <p className="text-base font-black text-white">
                 {menus.length}{" "}
-                <span className="text-xs font-medium text-neutral-400">
+                <span className="text-xs font-medium text-neutral-300">
                   Produk Aktif
                 </span>
               </p>
@@ -542,15 +542,15 @@ export default function MenuManagement() {
 
       <div className="max-w-7xl mx-auto space-y-8">
         {/* HEADER KONTROL & PENCARIAN */}
-        <header className="flex flex-col lg:flex-row lg:items-center justify-between pb-6 border-b border-neutral-800 gap-4">
+        <header className="flex flex-col lg:flex-row lg:items-center justify-between pb-6 border-b border-slate-200/80 gap-4">
           <div className="space-y-1">
-            <h2 className="text-xl font-black tracking-tight text-white flex items-center gap-2">
+            <h2 className="text-xl font-black tracking-tight text-slate-900 flex items-center gap-2">
               <span>Daftar Produk & Varian</span>
-              <span className="text-xs font-bold bg-neutral-900 text-neutral-200 border border-neutral-700 px-2.5 py-0.5 rounded-full">
+              <span className="text-xs font-bold bg-neutral-900 text-white px-2.5 py-0.5 rounded-full">
                 {filteredMenus.length} Ditampilkan
               </span>
             </h2>
-            <p className="text-xs text-neutral-400 font-medium">
+            <p className="text-xs text-slate-500 font-medium">
               Filter berdasarkan kategori, cari dengan cepat, atau buat promo
               spesial.
             </p>
@@ -558,7 +558,7 @@ export default function MenuManagement() {
 
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative flex-1 sm:w-64">
-              <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-neutral-500">
+              <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
                 <Search className="w-4 h-4" />
               </span>
               <input
@@ -566,12 +566,12 @@ export default function MenuManagement() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari nama menu atau SKU..."
-                className="w-full bg-neutral-900 border border-neutral-800 rounded-2xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 focus:ring-2 focus:ring-white/10 shadow-2xs font-medium transition"
+                className="w-full bg-white border border-slate-200 rounded-2xl pl-10 pr-4 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-neutral-900 focus:ring-2 focus:ring-neutral-900/10 shadow-2xs font-medium transition"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-neutral-500 hover:text-white text-xs font-bold cursor-pointer"
+                  className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-slate-700 text-xs font-bold cursor-pointer"
                 >
                   ✕
                 </button>
@@ -580,9 +580,9 @@ export default function MenuManagement() {
 
             <button
               onClick={() => setShowCategoryModal(true)}
-              className="bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-800 px-4 py-2.5 rounded-2xl text-xs font-bold transition shadow-2xs flex items-center gap-2 cursor-pointer active:scale-95"
+              className="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 px-4 py-2.5 rounded-2xl text-xs font-bold transition shadow-2xs flex items-center gap-2 cursor-pointer active:scale-95"
             >
-              <Folder className="w-4 h-4 text-neutral-300" />
+              <Folder className="w-4 h-4 text-neutral-800" />
               <span>Kategori</span>
             </button>
 
@@ -594,7 +594,7 @@ export default function MenuManagement() {
                 setSelectedPromoMenus([]);
                 setShowPromoModal(true);
               }}
-              className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 rounded-2xl text-xs font-bold transition shadow-md shadow-purple-900/30 flex items-center gap-2 cursor-pointer active:scale-95"
+              className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 rounded-2xl text-xs font-bold transition shadow-md shadow-purple-600/20 flex items-center gap-2 cursor-pointer active:scale-95"
             >
               <Tag className="w-4 h-4" />
               <span>Buat Promo Menu</span>
@@ -602,7 +602,7 @@ export default function MenuManagement() {
 
             <button
               onClick={handleOpenAddModal}
-              className="bg-white hover:bg-neutral-200 text-black px-5 py-2.5 rounded-2xl text-xs font-bold transition shadow-lg shadow-white/10 flex items-center gap-2 cursor-pointer active:scale-95"
+              className="bg-neutral-900 hover:bg-black text-white px-5 py-2.5 rounded-2xl text-xs font-bold transition shadow-lg shadow-neutral-900/20 flex items-center gap-2 cursor-pointer active:scale-95"
             >
               <Plus className="w-4 h-4" />
               <span>Tambah Menu Baru</span>
@@ -616,8 +616,8 @@ export default function MenuManagement() {
             onClick={() => setSelectedCategoryTab("Semua")}
             className={`px-4.5 py-2.5 rounded-2xl text-xs font-bold transition cursor-pointer whitespace-nowrap shadow-2xs ${
               selectedCategoryTab === "Semua"
-                ? "bg-white text-black shadow-md"
-                : "bg-neutral-900 text-neutral-400 border border-neutral-800 hover:bg-neutral-800 hover:text-white"
+                ? "bg-neutral-900 text-white shadow-md shadow-neutral-900/20"
+                : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 hover:text-slate-900"
             }`}
           >
             Semua Kategori ({menus.length})
@@ -632,16 +632,16 @@ export default function MenuManagement() {
                 onClick={() => setSelectedCategoryTab(cat)}
                 className={`px-4.5 py-2.5 rounded-2xl text-xs font-bold transition cursor-pointer whitespace-nowrap shadow-2xs flex items-center gap-2 ${
                   selectedCategoryTab === cat
-                    ? "bg-white text-black shadow-md"
-                    : "bg-neutral-900 text-neutral-400 border border-neutral-800 hover:bg-neutral-800 hover:text-white"
+                    ? "bg-neutral-900 text-white shadow-md shadow-neutral-900/20"
+                    : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 hover:text-slate-900"
                 }`}
               >
                 <span>{cat}</span>
                 <span
                   className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${
                     selectedCategoryTab === cat
-                      ? "bg-neutral-200 text-black"
-                      : "bg-neutral-800 text-neutral-400"
+                      ? "bg-neutral-700 text-white"
+                      : "bg-slate-100 text-slate-500"
                   }`}
                 >
                   {count}
@@ -653,20 +653,20 @@ export default function MenuManagement() {
 
         {loading ? (
           <div className="flex flex-col items-center justify-center py-28 space-y-3">
-            <div className="w-9 h-9 border-4 border-neutral-800 border-t-white rounded-full animate-spin"></div>
-            <p className="text-xs text-neutral-400 font-semibold">
+            <div className="w-9 h-9 border-4 border-slate-200 border-t-neutral-900 rounded-full animate-spin"></div>
+            <p className="text-xs text-slate-500 font-semibold">
               Memuat data katalog menu...
             </p>
           </div>
         ) : filteredMenus.length === 0 ? (
-          <div className="text-center py-24 bg-neutral-950 border border-neutral-800 rounded-3xl shadow-2xs space-y-3">
-            <div className="w-12 h-12 bg-neutral-900 text-neutral-500 rounded-2xl flex items-center justify-center mx-auto">
+          <div className="text-center py-24 bg-white border border-slate-200/80 rounded-3xl shadow-2xs space-y-3">
+            <div className="w-12 h-12 bg-slate-100 text-slate-400 rounded-2xl flex items-center justify-center mx-auto">
               <Search className="w-6 h-6" />
             </div>
-            <p className="text-sm font-bold text-neutral-200">
+            <p className="text-sm font-bold text-slate-700">
               Menu tidak ditemukan.
             </p>
-            <p className="text-xs text-neutral-500 max-w-xs mx-auto">
+            <p className="text-xs text-slate-400 max-w-xs mx-auto">
               Coba gunakan kata kunci pencarian lain atau pilih kategori yang
               berbeda.
             </p>
@@ -686,16 +686,16 @@ export default function MenuManagement() {
               return (
                 <div key={cat} className="space-y-4">
                   {/* Sekat Kategori Header */}
-                  <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-200">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-neutral-900 border border-neutral-800 text-white flex items-center justify-center shadow-md font-bold text-xs">
-                        <Flame className="w-4 h-4 text-amber-400" />
+                      <div className="w-9 h-9 rounded-xl bg-neutral-900 text-white flex items-center justify-center shadow-md font-bold text-xs">
+                        <Flame className="w-4 h-4 text-neutral-300" />
                       </div>
                       <div>
-                        <h3 className="text-sm font-black text-white uppercase tracking-wider">
+                        <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">
                           {cat}
                         </h3>
-                        <p className="text-[11px] text-neutral-500 font-medium">
+                        <p className="text-[11px] text-slate-400 font-medium">
                           {catMenus.length} produk tersedia dalam kategori ini
                         </p>
                       </div>
@@ -707,10 +707,10 @@ export default function MenuManagement() {
                     {catMenus.map((menu) => (
                       <div
                         key={menu._id}
-                        className="bg-neutral-950 border border-neutral-800 hover:border-neutral-700 rounded-3xl overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-2xl transition-all duration-300 group relative"
+                        className="bg-white border border-slate-200/80 rounded-3xl overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-xl transition-all duration-300 group relative"
                       >
                         <div>
-                          <div className="relative h-44 w-full bg-neutral-900 overflow-hidden">
+                          <div className="relative h-44 w-full bg-slate-100 overflow-hidden">
                             {menu.image ? (
                               <img
                                 src={menu.image}
@@ -718,8 +718,8 @@ export default function MenuManagement() {
                                 className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                               />
                             ) : (
-                              <div className="w-full h-full flex flex-col items-center justify-center text-neutral-500 text-xs gap-1.5 bg-neutral-900">
-                                <ImageIcon className="w-6 h-6 text-neutral-600" />
+                              <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 text-xs gap-1.5 bg-slate-50">
+                                <ImageIcon className="w-6 h-6 text-slate-300" />
                                 <span className="font-medium text-[11px]">
                                   Tidak ada foto
                                 </span>
@@ -733,14 +733,14 @@ export default function MenuManagement() {
                                 className={`px-3 py-1.5 text-[10px] rounded-full font-extrabold shadow-md backdrop-blur-md transition cursor-pointer flex items-center gap-1.5 ${
                                   menu.isAvailable
                                     ? "bg-emerald-500/90 text-white border border-emerald-400 hover:bg-emerald-600"
-                                    : "bg-neutral-900/90 text-neutral-400 border border-neutral-700 hover:bg-black"
+                                    : "bg-neutral-900/90 text-neutral-300 border border-neutral-700 hover:bg-black"
                                 }`}
                               >
                                 <span
                                   className={`w-1.5 h-1.5 rounded-full ${
                                     menu.isAvailable
                                       ? "bg-emerald-300 animate-pulse"
-                                      : "bg-neutral-500"
+                                      : "bg-neutral-400"
                                   }`}
                                 ></span>
                                 {menu.isAvailable ? "TERSEDIA" : "HABIS"}
@@ -755,7 +755,7 @@ export default function MenuManagement() {
 
                               {menu.bundleOptions &&
                                 menu.bundleOptions.length > 0 && (
-                                  <span className="px-2.5 py-1 text-[9px] rounded-full font-black bg-blue-600 text-white shadow-md flex items-center gap-1">
+                                  <span className="px-2.5 py-1 text-[9px] rounded-full font-black bg-neutral-900 text-white shadow-md flex items-center gap-1">
                                     <Package className="w-3 h-3" /> Varian Aktif
                                   </span>
                                 )}
@@ -771,22 +771,22 @@ export default function MenuManagement() {
 
                           <div className="p-5 space-y-3">
                             <div className="flex items-center justify-between gap-2">
-                              <h3 className="text-sm font-extrabold text-white line-clamp-1 group-hover:text-neutral-300 transition">
+                              <h3 className="text-sm font-extrabold text-slate-900 line-clamp-1 group-hover:text-neutral-600 transition">
                                 {menu.name}
                               </h3>
                               {menu.sku && (
-                                <span className="text-[10px] font-mono font-bold bg-neutral-900 text-neutral-300 px-2 py-0.5 rounded-lg border border-neutral-800 shrink-0">
+                                <span className="text-[10px] font-mono font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-lg border border-slate-200 shrink-0">
                                   {menu.sku}
                                 </span>
                               )}
                             </div>
 
                             {menu.description ? (
-                              <p className="text-xs text-neutral-400 line-clamp-2 leading-relaxed font-normal">
+                              <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed font-normal">
                                 {menu.description}
                               </p>
                             ) : (
-                              <p className="text-xs text-neutral-600 italic font-normal">
+                              <p className="text-xs text-slate-300 italic font-normal">
                                 Tanpa deskripsi produk
                               </p>
                             )}
@@ -797,14 +797,14 @@ export default function MenuManagement() {
                                 menu.bundleOptions.map((opt, idx) => (
                                   <span
                                     key={idx}
-                                    className="text-[9px] bg-neutral-900 text-neutral-300 border border-neutral-800 px-2 py-0.5 rounded-md font-semibold"
+                                    className="text-[9px] bg-slate-100 text-slate-600 border border-slate-200 px-2 py-0.5 rounded-md font-semibold"
                                   >
                                     {opt.title}: {opt.choices?.length || 0} opsi
                                   </span>
                                 ))}
                               {menu.ingredients &&
                                 menu.ingredients.length > 0 && (
-                                  <span className="text-[9px] bg-neutral-900 text-sky-400 border border-neutral-800 px-2 py-0.5 rounded-md font-semibold">
+                                  <span className="text-[9px] bg-slate-100 text-slate-700 border border-slate-200 px-2 py-0.5 rounded-md font-semibold">
                                     {menu.ingredients.length} bahan baku
                                   </span>
                                 )}
@@ -812,7 +812,7 @@ export default function MenuManagement() {
                           </div>
                         </div>
 
-                        {/* Sisa kode (harga, tombol edit/hapus, dan modal) terpotong pada input awal */}
+                        {/* Sisa kode (harga, tombol edit/hapus, dan modal) terpotong pada pesan Anda */}
                       </div>
                     ))}
                   </div>

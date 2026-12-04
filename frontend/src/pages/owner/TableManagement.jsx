@@ -339,38 +339,38 @@ export default function TableManagement() {
   const totalCapacity = tables.reduce((acc, t) => acc + (t.capacity || 4), 0);
 
   return (
-    <div className="p-6 lg:p-10 space-y-8 max-w-7xl mx-auto font-sans antialiased text-slate-900 bg-sky-50/40 min-h-screen">
-      {/* HIGH-LEVEL HERO BANNER - Menyesuaikan persis dengan gaya visual Finansial */}
-      <div className="relative bg-gradient-to-r from-blue-700 to-blue-900 rounded-[2.5rem] p-8 lg:p-10 text-white shadow-xl overflow-hidden border border-blue-600/40">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-sky-400/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div className="p-6 lg:p-10 space-y-8 max-w-7xl mx-auto font-sans antialiased text-neutral-100 bg-black min-h-screen">
+      {/* HIGH-LEVEL HERO BANNER - Tema Hitam */}
+      <div className="relative bg-gradient-to-r from-neutral-900 via-zinc-900 to-black rounded-[2.5rem] p-8 lg:p-10 text-white shadow-2xl overflow-hidden border border-neutral-800">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-neutral-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 px-3.5 py-1.5 rounded-full text-[11px] font-black text-sky-100 tracking-wider shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 animate-pulse text-sky-200" />
+            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-full text-[11px] font-black text-neutral-200 tracking-wider shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 animate-pulse text-neutral-300" />
               <span>SWIFT ORDERING ENTERPRISE FLOOR PLAN</span>
             </div>
             <h1 className="text-3xl lg:text-4xl font-black tracking-tight text-white">
               Kanvas Tata Letak Meja Interaktif
             </h1>
-            <p className="text-xs lg:text-sm text-sky-100 font-medium max-w-2xl leading-relaxed">
+            <p className="text-xs lg:text-sm text-neutral-400 font-medium max-w-2xl leading-relaxed">
               Seret dan letakkan kartu meja di atas area kanvas grid luas untuk
               mengatur denah kafe secara bebas dan profesional.
             </p>
           </div>
 
-          <div className="flex items-center gap-3 bg-white/10 backdrop-blur-xl border border-white/20 p-4 rounded-3xl shadow-xl shrink-0">
-            <div className="w-12 h-12 rounded-2xl bg-white text-blue-900 border border-white/30 flex items-center justify-center font-black shadow-sm">
-              <LayoutGrid className="w-5 h-5 text-blue-600" />
+          <div className="flex items-center gap-3 bg-neutral-900/90 backdrop-blur-xl border border-neutral-800 p-4 rounded-3xl shadow-xl shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-neutral-800 text-white border border-neutral-700 flex items-center justify-center font-black shadow-sm">
+              <LayoutGrid className="w-5 h-5 text-white" />
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-wider text-sky-200 font-bold">
+              <p className="text-[10px] uppercase tracking-wider text-neutral-400 font-bold">
                 Total Kapasitas
               </p>
               <p className="text-sm font-extrabold text-white flex items-center gap-1.5">
-                <Users className="w-3.5 h-3.5 text-sky-200" /> {totalCapacity}{" "}
-                Kursi ({tables.length} Meja)
+                <Users className="w-3.5 h-3.5 text-neutral-400" />{" "}
+                {totalCapacity} Kursi ({tables.length} Meja)
               </p>
             </div>
           </div>
@@ -379,27 +379,27 @@ export default function TableManagement() {
 
       <div className="max-w-7xl mx-auto space-y-8">
         {/* Tombol Pemicu Modal Tambah Meja */}
-        <div className="flex justify-between items-center bg-white border border-slate-200/80 p-6 rounded-3xl shadow-xs">
+        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 bg-neutral-950 border border-neutral-800 p-6 rounded-3xl shadow-xs">
           <div>
-            <h2 className="text-base font-extrabold text-slate-900">
+            <h2 className="text-base font-extrabold text-white">
               Pengaturan Denah Ruangan
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-neutral-400 mt-0.5">
               Kelola penambahan meja baru serta atur tata letak area restoran
               Anda.
             </p>
           </div>
           <button
             onClick={() => setIsAddModalOpen(true)}
-            className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-2xl text-xs font-bold transition shadow-md shadow-blue-600/20 flex items-center gap-2 cursor-pointer shrink-0"
+            className="bg-white hover:bg-neutral-200 text-black px-5 py-3 rounded-2xl text-xs font-bold transition shadow-md shadow-white/10 flex items-center justify-center gap-2 cursor-pointer shrink-0"
           >
-            <Plus className="w-4 h-4 text-sky-200" />
+            <Plus className="w-4 h-4 text-black" />
             <span>Tambah Meja Baru</span>
           </button>
         </div>
 
         {/* TOOLBAR KANVAS & FILTER */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-2 border-b border-slate-200">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-2 border-b border-neutral-800">
           <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
             {["All", "Indoor", "Outdoor", "VIP", "Lantai 2"].map((area) => (
               <button
@@ -407,8 +407,8 @@ export default function TableManagement() {
                 onClick={() => setActiveAreaTab(area)}
                 className={`px-4 py-2.5 rounded-2xl text-xs font-bold transition cursor-pointer whitespace-nowrap shadow-2xs ${
                   activeAreaTab === area
-                    ? "bg-blue-600 text-white shadow-md shadow-blue-600/20"
-                    : "bg-white hover:bg-slate-50 text-slate-700 border border-slate-200"
+                    ? "bg-white text-black shadow-md"
+                    : "bg-neutral-900 hover:bg-neutral-800 text-neutral-300 border border-neutral-800"
                 }`}
               >
                 {area === "All" ? "Semua Area" : area}
@@ -418,22 +418,22 @@ export default function TableManagement() {
 
           <div className="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end">
             <div className="relative">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-neutral-500" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari No. Meja..."
-                className="bg-white border border-slate-200 rounded-2xl pl-9 pr-4 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-blue-600 transition w-44 shadow-2xs font-medium"
+                className="bg-neutral-900 border border-neutral-800 rounded-2xl pl-9 pr-4 py-2.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition w-44 shadow-2xs font-medium"
               />
             </div>
 
             <button
               onClick={handleAutoArrange}
-              className="bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 cursor-pointer shadow-2xs shrink-0"
+              className="bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-800 px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 cursor-pointer shadow-2xs shrink-0"
               title="Susun ulang semua meja secara otomatis"
             >
-              <Grid className="w-4 h-4 text-blue-600" />
+              <Grid className="w-4 h-4 text-neutral-300" />
               <span>Atur Posisi Otomatis</span>
             </button>
           </div>
@@ -442,8 +442,8 @@ export default function TableManagement() {
         {/* KANVAS GRID INTERAKTIF DENGAN FITUR ZOOM IN / OUT */}
         {loading ? (
           <div className="flex flex-col items-center justify-center py-24 space-y-3">
-            <div className="w-8 h-8 border-4 border-slate-200 border-t-blue-600 rounded-full animate-spin"></div>
-            <p className="text-xs text-slate-500 font-medium">
+            <div className="w-8 h-8 border-4 border-neutral-800 border-t-white rounded-full animate-spin"></div>
+            <p className="text-xs text-neutral-400 font-medium">
               Memuat kanvas tata letak...
             </p>
           </div>
@@ -453,7 +453,7 @@ export default function TableManagement() {
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
             onMouseLeave={handleMouseUp}
-            className="relative w-full h-[750px] bg-slate-950 rounded-[2.5rem] border border-slate-800 overflow-auto shadow-2xl p-6 select-none"
+            className="relative w-full h-[750px] bg-neutral-950 rounded-[2.5rem] border border-neutral-800 overflow-auto shadow-2xl p-6 select-none"
             style={{
               backgroundImage:
                 "radial-gradient(circle, rgba(255,255,255,0.08) 1.5px, transparent 1.5px)",
@@ -462,27 +462,27 @@ export default function TableManagement() {
           >
             {/* Header Sticky: Petunjuk & Kontrol Zoom */}
             <div className="sticky top-0 left-0 right-0 z-30 flex justify-between items-center pointer-events-none">
-              <div className="inline-flex items-center gap-2 bg-slate-900/90 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-white/10 text-xs font-semibold text-sky-200 shadow-lg pointer-events-auto">
-                <Move className="w-4 h-4 animate-pulse text-sky-400" />
+              <div className="inline-flex items-center gap-2 bg-neutral-900/90 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-neutral-800 text-xs font-semibold text-neutral-200 shadow-lg pointer-events-auto">
+                <Move className="w-4 h-4 animate-pulse text-neutral-400" />
                 <span>
                   Area Kanvas Luas: Klik & seret kartu meja secara bebas
                 </span>
               </div>
 
               {/* Tombol Kontrol Zoom */}
-              <div className="inline-flex items-center gap-1.5 bg-slate-900/90 backdrop-blur-md p-1.5 rounded-2xl border border-white/10 shadow-lg pointer-events-auto">
+              <div className="inline-flex items-center gap-1.5 bg-neutral-900/90 backdrop-blur-md p-1.5 rounded-2xl border border-neutral-800 shadow-lg pointer-events-auto">
                 <button
                   onClick={() =>
                     setZoomLevel((prev) => Math.max(0.5, prev - 0.1))
                   }
-                  className="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer"
+                  className="w-8 h-8 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white flex items-center justify-center transition cursor-pointer"
                   title="Zoom Out (-)"
                 >
                   <ZoomOut className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => setZoomLevel(1)}
-                  className="px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-mono font-bold transition cursor-pointer"
+                  className="px-2.5 py-1 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-mono font-bold transition cursor-pointer"
                   title="Reset Zoom"
                 >
                   {Math.round(zoomLevel * 100)}%
@@ -491,7 +491,7 @@ export default function TableManagement() {
                   onClick={() =>
                     setZoomLevel((prev) => Math.min(1.5, prev + 0.1))
                   }
-                  className="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer"
+                  className="w-8 h-8 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-white flex items-center justify-center transition cursor-pointer"
                   title="Zoom In (+)"
                 >
                   <ZoomIn className="w-4 h-4" />
@@ -500,7 +500,7 @@ export default function TableManagement() {
             </div>
 
             {filteredTables.length === 0 ? (
-              <div className="absolute inset-0 flex items-center justify-center text-xs text-slate-400">
+              <div className="absolute inset-0 flex items-center justify-center text-xs text-neutral-500">
                 Tidak ada meja yang ditemukan pada area atau pencarian ini.
               </div>
             ) : (
@@ -528,30 +528,30 @@ export default function TableManagement() {
                         transform: `scale(${zoomLevel})`,
                         transformOrigin: "top left",
                       }}
-                      className={`w-72 bg-white border rounded-3xl p-5 shadow-xl flex flex-col justify-between space-y-4 cursor-grab active:cursor-grabbing hover:shadow-2xl transition-all duration-200 ${
+                      className={`w-72 bg-neutral-900 border rounded-3xl p-5 shadow-xl flex flex-col justify-between space-y-4 cursor-grab active:cursor-grabbing hover:shadow-2xl transition-all duration-200 ${
                         isOccupied
-                          ? "border-amber-400 ring-2 ring-amber-400/20 bg-amber-50/10"
-                          : "border-slate-200/80"
-                      } ${isDragging ? "opacity-95 shadow-2xl ring-4 ring-blue-500/30 z-30" : ""}`}
+                          ? "border-amber-500/70 ring-2 ring-amber-500/20"
+                          : "border-neutral-800 hover:border-neutral-700"
+                      } ${isDragging ? "opacity-95 shadow-2xl ring-4 ring-white/25 z-30" : ""}`}
                     >
                       {/* Header Kartu Meja */}
                       <div className="flex justify-between items-center pointer-events-none">
-                        <div className="flex items-center gap-1.5 text-slate-400">
+                        <div className="flex items-center gap-1.5 text-neutral-400">
                           <Move className="w-4 h-4" />
-                          <span className="text-[10px] uppercase font-extrabold tracking-wider text-slate-600">
+                          <span className="text-[10px] uppercase font-extrabold tracking-wider text-neutral-300">
                             {table.area || "Indoor"}
                           </span>
                         </div>
                         <div className="flex items-center gap-2">
-                          <span className="text-[9px] text-slate-400 font-mono">
+                          <span className="text-[9px] text-neutral-500 font-mono">
                             {Math.round(table.position?.x || 40)},{" "}
                             {Math.round(table.position?.y || 80)}
                           </span>
                           <span
                             className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border ${
                               isOccupied
-                                ? "bg-amber-100 text-amber-800 border-amber-300 animate-pulse"
-                                : "bg-emerald-50 text-emerald-700 border-emerald-200"
+                                ? "bg-amber-500/15 text-amber-300 border-amber-500/30 animate-pulse"
+                                : "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
                             }`}
                           >
                             {isOccupied ? "Terisi" : "Kosong"}
@@ -562,15 +562,15 @@ export default function TableManagement() {
                       {/* Detail Meja & QR */}
                       <div className="flex items-center justify-between gap-3 pointer-events-none">
                         <div>
-                          <h3 className="text-xl font-black text-slate-900 tracking-tight">
+                          <h3 className="text-xl font-black text-white tracking-tight">
                             Meja #{table.tableNumber}
                           </h3>
-                          <p className="text-xs text-slate-500 font-medium mt-0.5">
+                          <p className="text-xs text-neutral-400 font-medium mt-0.5">
                             Kapasitas: {table.capacity || 4} Kursi
                           </p>
                         </div>
 
-                        <div className="bg-slate-50 p-2.5 rounded-2xl border border-slate-100 shadow-2xs shrink-0">
+                        <div className="bg-white p-2.5 rounded-2xl border border-neutral-200 shadow-2xs shrink-0">
                           <QRCodeSVG
                             id={`qr-svg-${table._id}`}
                             value={`https://www.swiftorder.space/order/${table.tableNumber}`}
@@ -580,31 +580,31 @@ export default function TableManagement() {
                       </div>
 
                       {/* Tombol Aksi Cepat */}
-                      <div className="flex items-center gap-2 pt-3 border-t border-slate-100 text-xs">
+                      <div className="flex items-center gap-2 pt-3 border-t border-neutral-800 text-xs">
                         <button
                           onClick={() => handleDownloadQRPDF(table)}
-                          className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-xl font-bold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs shadow-blue-600/20"
+                          className="flex-1 bg-white hover:bg-neutral-200 text-black py-2 rounded-xl font-bold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
                           title="Download PDF QR"
                         >
-                          <Download className="w-3.5 h-3.5 text-sky-200" /> PDF
+                          <Download className="w-3.5 h-3.5 text-black" /> PDF
                         </button>
                         <button
                           onClick={() => handleCopyTableUrl(table.tableNumber)}
-                          className="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl font-semibold transition cursor-pointer shadow-2xs border border-slate-200"
+                          className="bg-neutral-800 hover:bg-neutral-700 text-neutral-200 px-3 py-2 rounded-xl font-semibold transition cursor-pointer shadow-2xs border border-neutral-700"
                           title="Salin URL Meja"
                         >
                           <Copy className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => handlePrintQR(table)}
-                          className="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl font-semibold transition cursor-pointer shadow-2xs border border-slate-200"
+                          className="bg-neutral-800 hover:bg-neutral-700 text-neutral-200 px-3 py-2 rounded-xl font-semibold transition cursor-pointer shadow-2xs border border-neutral-700"
                           title="Cetak QR"
                         >
                           <Printer className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => setDeleteTarget(table)}
-                          className="bg-red-50 hover:bg-red-100 text-red-600 px-3 py-2 rounded-xl font-bold transition cursor-pointer shadow-2xs border border-red-200"
+                          className="bg-red-950/60 hover:bg-red-900/60 text-red-400 px-3 py-2 rounded-xl font-bold transition cursor-pointer shadow-2xs border border-red-900/60"
                           title="Hapus Meja"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -620,25 +620,25 @@ export default function TableManagement() {
 
         {/* MODAL TAMBAH MEJA BARU */}
         {isAddModalOpen && (
-          <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-4">
-            <div className="bg-white border border-slate-200 rounded-[2.5rem] p-6 lg:p-8 w-full max-w-md space-y-6 shadow-2xl">
-              <div className="flex justify-between items-center pb-3 border-b border-slate-100">
+          <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
+            <div className="bg-neutral-950 border border-neutral-800 rounded-[2.5rem] p-6 lg:p-8 w-full max-w-md space-y-6 shadow-2xl">
+              <div className="flex justify-between items-center pb-3 border-b border-neutral-800">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-blue-600 text-white rounded-2xl flex items-center justify-center font-black shadow-md shadow-blue-600/20">
+                  <div className="w-10 h-10 bg-white text-black rounded-2xl flex items-center justify-center font-black shadow-md">
                     <Plus className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-slate-900">
+                    <h3 className="text-base font-bold text-white">
                       Tambah Meja Baru
                     </h3>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-neutral-400">
                       Masukkan nomor meja, kapasitas, dan area ruangan.
                     </p>
                   </div>
                 </div>
                 <button
                   onClick={() => setIsAddModalOpen(false)}
-                  className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-neutral-900 hover:bg-neutral-800 text-neutral-300 flex items-center justify-center transition cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -646,7 +646,7 @@ export default function TableManagement() {
 
               <form onSubmit={handleAddTable} className="space-y-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-700">
+                  <label className="text-xs font-bold text-neutral-300">
                     Nomor Meja
                   </label>
                   <input
@@ -655,12 +655,12 @@ export default function TableManagement() {
                     onChange={(e) => setTableNumber(e.target.value)}
                     placeholder="Contoh: 5"
                     required
-                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-xs text-slate-900 focus:outline-none focus:border-blue-600 transition font-medium"
+                    className="w-full bg-neutral-900 border border-neutral-800 rounded-2xl px-4 py-3 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition font-medium"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-700">
+                  <label className="text-xs font-bold text-neutral-300">
                     Kapasitas Kursi
                   </label>
                   <input
@@ -670,18 +670,18 @@ export default function TableManagement() {
                     placeholder="Contoh: 4"
                     min={1}
                     required
-                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-xs text-slate-900 focus:outline-none focus:border-blue-600 transition font-medium"
+                    className="w-full bg-neutral-900 border border-neutral-800 rounded-2xl px-4 py-3 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition font-medium"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-700">
+                  <label className="text-xs font-bold text-neutral-300">
                     Zona Area Ruangan
                   </label>
                   <select
                     value={selectedArea}
                     onChange={(e) => setSelectedArea(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-xs text-slate-900 focus:outline-none focus:border-blue-600 transition font-medium cursor-pointer"
+                    className="w-full bg-neutral-900 border border-neutral-800 rounded-2xl px-4 py-3 text-xs text-white focus:outline-none focus:border-neutral-500 transition font-medium cursor-pointer"
                   >
                     <option value="Indoor">Indoor</option>
                     <option value="Outdoor">Outdoor</option>
@@ -690,17 +690,17 @@ export default function TableManagement() {
                   </select>
                 </div>
 
-                <div className="flex gap-3 pt-4 border-t border-slate-100">
+                <div className="flex gap-3 pt-4 border-t border-neutral-800">
                   <button
                     type="button"
                     onClick={() => setIsAddModalOpen(false)}
-                    className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-3.5 rounded-2xl text-xs font-bold transition cursor-pointer"
+                    className="flex-1 bg-neutral-900 hover:bg-neutral-800 text-neutral-300 py-3.5 rounded-2xl text-xs font-bold transition cursor-pointer border border-neutral-800"
                   >
                     Batal
                   </button>
                   <button
                     type="submit"
-                    className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3.5 rounded-2xl text-xs font-bold transition shadow-lg shadow-blue-600/20 cursor-pointer"
+                    className="flex-1 bg-white hover:bg-neutral-200 text-black py-3.5 rounded-2xl text-xs font-bold transition shadow-lg cursor-pointer"
                   >
                     Simpan Meja
                   </button>
@@ -712,18 +712,18 @@ export default function TableManagement() {
 
         {/* POPUP KONFIRMASI HAPUS */}
         {deleteTarget && (
-          <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-4">
-            <div className="bg-white border border-slate-200 rounded-3xl p-6 w-full max-w-sm space-y-5 shadow-2xl text-center">
-              <div className="w-12 h-12 bg-red-50 text-red-600 rounded-2xl mx-auto flex items-center justify-center">
+          <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
+            <div className="bg-neutral-950 border border-neutral-800 rounded-3xl p-6 w-full max-w-sm space-y-5 shadow-2xl text-center">
+              <div className="w-12 h-12 bg-red-950/60 text-red-400 border border-red-900/50 rounded-2xl mx-auto flex items-center justify-center">
                 <AlertTriangle className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-base font-bold text-slate-900">
+                <h3 className="text-base font-bold text-white">
                   Hapus Meja Ini?
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-neutral-400">
                   Tindakan ini akan menghapus{" "}
-                  <span className="font-bold text-slate-800">
+                  <span className="font-bold text-white">
                     Meja #{deleteTarget.tableNumber}
                   </span>{" "}
                   secara permanen.
@@ -733,7 +733,7 @@ export default function TableManagement() {
                 <button
                   type="button"
                   onClick={() => setDeleteTarget(null)}
-                  className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer"
+                  className="flex-1 bg-neutral-900 hover:bg-neutral-800 text-neutral-300 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer border border-neutral-800"
                 >
                   Batal
                 </button>

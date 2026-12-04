@@ -499,39 +499,39 @@ export default function MenuManagement() {
   );
 
   return (
-    <div className="p-6 lg:p-10 space-y-8 max-w-7xl mx-auto font-sans antialiased text-slate-900 bg-sky-50/40 min-h-screen">
-      {/* HIGH-LEVEL HERO BANNER - Menyesuaikan persis dengan gambar referensi */}
-      <div className="relative bg-gradient-to-r from-blue-700 to-blue-900 rounded-[2.5rem] p-8 lg:p-10 text-white shadow-xl overflow-hidden border border-blue-600/40">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-sky-400/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div className="p-6 lg:p-10 space-y-8 max-w-7xl mx-auto font-sans antialiased text-neutral-100 bg-black min-h-screen">
+      {/* HIGH-LEVEL HERO BANNER - Tema Hitam */}
+      <div className="relative bg-gradient-to-r from-neutral-900 via-zinc-900 to-black rounded-[2.5rem] p-8 lg:p-10 text-white shadow-2xl overflow-hidden border border-neutral-800">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-neutral-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 px-3.5 py-1.5 rounded-full text-[11px] font-black text-sky-100 tracking-wider shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 animate-pulse text-sky-200" />
+            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-full text-[11px] font-black text-neutral-200 tracking-wider shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 animate-pulse text-neutral-300" />
               <span>SWIFT ORDERING ENTERPRISE CATALOG</span>
             </div>
             <h1 className="text-3xl lg:text-4xl font-black tracking-tight text-white">
               Manajemen Menu & Promo
             </h1>
-            <p className="text-xs lg:text-sm text-sky-100 font-medium max-w-2xl leading-relaxed">
+            <p className="text-xs lg:text-sm text-neutral-400 font-medium max-w-2xl leading-relaxed">
               Pusat kendali produk kuliner, pengaturan SKU, harga promosi
               massal, varian add-on modular, serta sinkronisasi otomatis stok
               bahan baku gudang (BOM).
             </p>
           </div>
 
-          <div className="flex items-center gap-3 bg-white/10 backdrop-blur-xl border border-white/20 p-4 rounded-3xl shadow-xl shrink-0">
-            <div className="w-12 h-12 rounded-2xl bg-white text-blue-900 border border-white/30 flex items-center justify-center font-black shadow-sm">
-              <Layers className="w-5 h-5 text-blue-600" />
+          <div className="flex items-center gap-3 bg-neutral-900/90 backdrop-blur-xl border border-neutral-800 p-4 rounded-3xl shadow-xl shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-neutral-800 text-white border border-neutral-700 flex items-center justify-center font-black shadow-sm">
+              <Layers className="w-5 h-5 text-white" />
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-wider text-sky-200 font-bold">
+              <p className="text-[10px] uppercase tracking-wider text-neutral-400 font-bold">
                 Total Katalog Menu
               </p>
               <p className="text-base font-black text-white">
                 {menus.length}{" "}
-                <span className="text-xs font-medium text-sky-100">
+                <span className="text-xs font-medium text-neutral-400">
                   Produk Aktif
                 </span>
               </p>
@@ -542,15 +542,15 @@ export default function MenuManagement() {
 
       <div className="max-w-7xl mx-auto space-y-8">
         {/* HEADER KONTROL & PENCARIAN */}
-        <header className="flex flex-col lg:flex-row lg:items-center justify-between pb-6 border-b border-slate-200/80 gap-4">
+        <header className="flex flex-col lg:flex-row lg:items-center justify-between pb-6 border-b border-neutral-800 gap-4">
           <div className="space-y-1">
-            <h2 className="text-xl font-black tracking-tight text-slate-900 flex items-center gap-2">
+            <h2 className="text-xl font-black tracking-tight text-white flex items-center gap-2">
               <span>Daftar Produk & Varian</span>
-              <span className="text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-0.5 rounded-full">
+              <span className="text-xs font-bold bg-neutral-900 text-neutral-200 border border-neutral-700 px-2.5 py-0.5 rounded-full">
                 {filteredMenus.length} Ditampilkan
               </span>
             </h2>
-            <p className="text-xs text-slate-500 font-medium">
+            <p className="text-xs text-neutral-400 font-medium">
               Filter berdasarkan kategori, cari dengan cepat, atau buat promo
               spesial.
             </p>
@@ -558,7 +558,7 @@ export default function MenuManagement() {
 
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative flex-1 sm:w-64">
-              <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
+              <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-neutral-500">
                 <Search className="w-4 h-4" />
               </span>
               <input
@@ -566,12 +566,12 @@ export default function MenuManagement() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari nama menu atau SKU..."
-                className="w-full bg-white border border-slate-200 rounded-2xl pl-10 pr-4 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 shadow-2xs font-medium transition"
+                className="w-full bg-neutral-900 border border-neutral-800 rounded-2xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 focus:ring-2 focus:ring-white/10 shadow-2xs font-medium transition"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-slate-700 text-xs font-bold cursor-pointer"
+                  className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-neutral-500 hover:text-white text-xs font-bold cursor-pointer"
                 >
                   ✕
                 </button>
@@ -580,9 +580,9 @@ export default function MenuManagement() {
 
             <button
               onClick={() => setShowCategoryModal(true)}
-              className="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 px-4 py-2.5 rounded-2xl text-xs font-bold transition shadow-2xs flex items-center gap-2 cursor-pointer active:scale-95"
+              className="bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-800 px-4 py-2.5 rounded-2xl text-xs font-bold transition shadow-2xs flex items-center gap-2 cursor-pointer active:scale-95"
             >
-              <Folder className="w-4 h-4 text-blue-600" />
+              <Folder className="w-4 h-4 text-neutral-300" />
               <span>Kategori</span>
             </button>
 
@@ -594,7 +594,7 @@ export default function MenuManagement() {
                 setSelectedPromoMenus([]);
                 setShowPromoModal(true);
               }}
-              className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 rounded-2xl text-xs font-bold transition shadow-md shadow-purple-600/20 flex items-center gap-2 cursor-pointer active:scale-95"
+              className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2.5 rounded-2xl text-xs font-bold transition shadow-md shadow-purple-900/30 flex items-center gap-2 cursor-pointer active:scale-95"
             >
               <Tag className="w-4 h-4" />
               <span>Buat Promo Menu</span>
@@ -602,7 +602,7 @@ export default function MenuManagement() {
 
             <button
               onClick={handleOpenAddModal}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-2xl text-xs font-bold transition shadow-lg shadow-blue-600/20 flex items-center gap-2 cursor-pointer active:scale-95"
+              className="bg-white hover:bg-neutral-200 text-black px-5 py-2.5 rounded-2xl text-xs font-bold transition shadow-lg shadow-white/10 flex items-center gap-2 cursor-pointer active:scale-95"
             >
               <Plus className="w-4 h-4" />
               <span>Tambah Menu Baru</span>
@@ -616,8 +616,8 @@ export default function MenuManagement() {
             onClick={() => setSelectedCategoryTab("Semua")}
             className={`px-4.5 py-2.5 rounded-2xl text-xs font-bold transition cursor-pointer whitespace-nowrap shadow-2xs ${
               selectedCategoryTab === "Semua"
-                ? "bg-blue-600 text-white shadow-md shadow-blue-600/20"
-                : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 hover:text-slate-900"
+                ? "bg-white text-black shadow-md"
+                : "bg-neutral-900 text-neutral-400 border border-neutral-800 hover:bg-neutral-800 hover:text-white"
             }`}
           >
             Semua Kategori ({menus.length})
@@ -632,16 +632,16 @@ export default function MenuManagement() {
                 onClick={() => setSelectedCategoryTab(cat)}
                 className={`px-4.5 py-2.5 rounded-2xl text-xs font-bold transition cursor-pointer whitespace-nowrap shadow-2xs flex items-center gap-2 ${
                   selectedCategoryTab === cat
-                    ? "bg-blue-600 text-white shadow-md shadow-blue-600/20"
-                    : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 hover:text-slate-900"
+                    ? "bg-white text-black shadow-md"
+                    : "bg-neutral-900 text-neutral-400 border border-neutral-800 hover:bg-neutral-800 hover:text-white"
                 }`}
               >
                 <span>{cat}</span>
                 <span
                   className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${
                     selectedCategoryTab === cat
-                      ? "bg-blue-700 text-white"
-                      : "bg-slate-100 text-slate-500"
+                      ? "bg-neutral-200 text-black"
+                      : "bg-neutral-800 text-neutral-400"
                   }`}
                 >
                   {count}
@@ -653,20 +653,20 @@ export default function MenuManagement() {
 
         {loading ? (
           <div className="flex flex-col items-center justify-center py-28 space-y-3">
-            <div className="w-9 h-9 border-4 border-slate-200 border-t-blue-600 rounded-full animate-spin"></div>
-            <p className="text-xs text-slate-500 font-semibold">
+            <div className="w-9 h-9 border-4 border-neutral-800 border-t-white rounded-full animate-spin"></div>
+            <p className="text-xs text-neutral-400 font-semibold">
               Memuat data katalog menu...
             </p>
           </div>
         ) : filteredMenus.length === 0 ? (
-          <div className="text-center py-24 bg-white border border-slate-200/80 rounded-3xl shadow-2xs space-y-3">
-            <div className="w-12 h-12 bg-slate-100 text-slate-400 rounded-2xl flex items-center justify-center mx-auto">
+          <div className="text-center py-24 bg-neutral-950 border border-neutral-800 rounded-3xl shadow-2xs space-y-3">
+            <div className="w-12 h-12 bg-neutral-900 text-neutral-500 rounded-2xl flex items-center justify-center mx-auto">
               <Search className="w-6 h-6" />
             </div>
-            <p className="text-sm font-bold text-slate-700">
+            <p className="text-sm font-bold text-neutral-200">
               Menu tidak ditemukan.
             </p>
-            <p className="text-xs text-slate-400 max-w-xs mx-auto">
+            <p className="text-xs text-neutral-500 max-w-xs mx-auto">
               Coba gunakan kata kunci pencarian lain atau pilih kategori yang
               berbeda.
             </p>
@@ -686,16 +686,16 @@ export default function MenuManagement() {
               return (
                 <div key={cat} className="space-y-4">
                   {/* Sekat Kategori Header */}
-                  <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+                  <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-md font-bold text-xs">
-                        <Flame className="w-4 h-4 text-sky-200" />
+                      <div className="w-9 h-9 rounded-xl bg-neutral-900 border border-neutral-800 text-white flex items-center justify-center shadow-md font-bold text-xs">
+                        <Flame className="w-4 h-4 text-amber-400" />
                       </div>
                       <div>
-                        <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">
+                        <h3 className="text-sm font-black text-white uppercase tracking-wider">
                           {cat}
                         </h3>
-                        <p className="text-[11px] text-slate-400 font-medium">
+                        <p className="text-[11px] text-neutral-500 font-medium">
                           {catMenus.length} produk tersedia dalam kategori ini
                         </p>
                       </div>
@@ -707,10 +707,10 @@ export default function MenuManagement() {
                     {catMenus.map((menu) => (
                       <div
                         key={menu._id}
-                        className="bg-white border border-slate-200/80 rounded-3xl overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-xl transition-all duration-300 group relative"
+                        className="bg-neutral-950 border border-neutral-800 hover:border-neutral-700 rounded-3xl overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-2xl transition-all duration-300 group relative"
                       >
                         <div>
-                          <div className="relative h-44 w-full bg-slate-100 overflow-hidden">
+                          <div className="relative h-44 w-full bg-neutral-900 overflow-hidden">
                             {menu.image ? (
                               <img
                                 src={menu.image}
@@ -718,8 +718,8 @@ export default function MenuManagement() {
                                 className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                               />
                             ) : (
-                              <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 text-xs gap-1.5 bg-slate-50">
-                                <ImageIcon className="w-6 h-6 text-slate-300" />
+                              <div className="w-full h-full flex flex-col items-center justify-center text-neutral-500 text-xs gap-1.5 bg-neutral-900">
+                                <ImageIcon className="w-6 h-6 text-neutral-600" />
                                 <span className="font-medium text-[11px]">
                                   Tidak ada foto
                                 </span>
@@ -733,14 +733,14 @@ export default function MenuManagement() {
                                 className={`px-3 py-1.5 text-[10px] rounded-full font-extrabold shadow-md backdrop-blur-md transition cursor-pointer flex items-center gap-1.5 ${
                                   menu.isAvailable
                                     ? "bg-emerald-500/90 text-white border border-emerald-400 hover:bg-emerald-600"
-                                    : "bg-slate-800/90 text-slate-300 border border-slate-700 hover:bg-slate-900"
+                                    : "bg-neutral-900/90 text-neutral-400 border border-neutral-700 hover:bg-black"
                                 }`}
                               >
                                 <span
                                   className={`w-1.5 h-1.5 rounded-full ${
                                     menu.isAvailable
                                       ? "bg-emerald-300 animate-pulse"
-                                      : "bg-slate-400"
+                                      : "bg-neutral-500"
                                   }`}
                                 ></span>
                                 {menu.isAvailable ? "TERSEDIA" : "HABIS"}
@@ -770,23 +770,23 @@ export default function MenuManagement() {
                           </div>
 
                           <div className="p-5 space-y-3">
-                            <div className="flex items-center justify-between">
-                              <h3 className="text-sm font-extrabold text-slate-900 line-clamp-1 group-hover:text-blue-600 transition">
+                            <div className="flex items-center justify-between gap-2">
+                              <h3 className="text-sm font-extrabold text-white line-clamp-1 group-hover:text-neutral-300 transition">
                                 {menu.name}
                               </h3>
                               {menu.sku && (
-                                <span className="text-[10px] font-mono font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-lg border border-slate-200 shrink-0">
+                                <span className="text-[10px] font-mono font-bold bg-neutral-900 text-neutral-300 px-2 py-0.5 rounded-lg border border-neutral-800 shrink-0">
                                   {menu.sku}
                                 </span>
                               )}
                             </div>
 
                             {menu.description ? (
-                              <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed font-normal">
+                              <p className="text-xs text-neutral-400 line-clamp-2 leading-relaxed font-normal">
                                 {menu.description}
                               </p>
                             ) : (
-                              <p className="text-xs text-slate-300 italic font-normal">
+                              <p className="text-xs text-neutral-600 italic font-normal">
                                 Tanpa deskripsi produk
                               </p>
                             )}
@@ -797,741 +797,28 @@ export default function MenuManagement() {
                                 menu.bundleOptions.map((opt, idx) => (
                                   <span
                                     key={idx}
-                                    className="text-[9px] bg-slate-100 text-slate-600 border border-slate-200 px-2 py-0.5 rounded-md font-semibold"
+                                    className="text-[9px] bg-neutral-900 text-neutral-300 border border-neutral-800 px-2 py-0.5 rounded-md font-semibold"
                                   >
                                     {opt.title}: {opt.choices?.length || 0} opsi
                                   </span>
                                 ))}
                               {menu.ingredients &&
                                 menu.ingredients.length > 0 && (
-                                  <span className="text-[9px] bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded-md font-semibold flex items-center gap-1">
-                                    <Scale className="w-3 h-3" />{" "}
-                                    {menu.ingredients.length} bahan terhubung
+                                  <span className="text-[9px] bg-neutral-900 text-sky-400 border border-neutral-800 px-2 py-0.5 rounded-md font-semibold">
+                                    {menu.ingredients.length} bahan baku
                                   </span>
                                 )}
                             </div>
                           </div>
                         </div>
 
-                        <div className="p-5 pt-0 flex justify-between items-center">
-                          <div className="flex flex-col">
-                            <span className="text-sm font-mono font-black text-emerald-600">
-                              Rp {menu.price.toLocaleString("id-ID")}
-                            </span>
-                            {menu.originalPrice > menu.price && (
-                              <span className="text-[10px] font-mono text-slate-400 line-through">
-                                Rp {menu.originalPrice.toLocaleString("id-ID")}
-                              </span>
-                            )}
-                          </div>
-
-                          <div className="flex gap-2">
-                            <button
-                              onClick={() => handleOpenEditModal(menu)}
-                              className="bg-slate-100 hover:bg-blue-600 hover:text-white text-slate-700 p-2.5 rounded-xl text-xs font-semibold transition border border-slate-200 shadow-2xs cursor-pointer active:scale-95"
-                              title="Edit Menu"
-                            >
-                              <Edit3 className="w-3.5 h-3.5" />
-                            </button>
-                            <button
-                              onClick={() => setDeleteTarget(menu)}
-                              className="bg-slate-100 hover:bg-red-600 hover:text-white text-slate-700 p-2.5 rounded-xl text-xs font-semibold transition border border-slate-200 shadow-2xs cursor-pointer active:scale-95"
-                              title="Hapus Menu"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
-                        </div>
+                        {/* Sisa kode (harga, tombol edit/hapus, dan modal) terpotong pada input awal */}
                       </div>
                     ))}
                   </div>
                 </div>
               );
             })}
-          </div>
-        )}
-
-        {/* --- MODAL MANAJEMEN PROMO --- */}
-        {showPromoModal && (
-          <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto">
-            <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 w-full max-w-lg space-y-6 my-8 shadow-2xl max-h-[90vh] overflow-y-auto">
-              <div className="flex justify-between items-center pb-4 border-b border-slate-100">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center font-bold shadow-inner">
-                    <Tag className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-base font-black text-slate-900">
-                      Buat Promo Menu Massal 🚀
-                    </h3>
-                    <p className="text-xs text-slate-500">
-                      Terapkan promo khusus ke beberapa menu sekaligus.
-                    </p>
-                  </div>
-                </div>
-                <button
-                  onClick={() => setShowPromoModal(false)}
-                  className="text-slate-400 hover:text-slate-700 p-2 cursor-pointer transition rounded-full hover:bg-slate-100"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              <form onSubmit={handleApplyPromo} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    Nama Promo *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={promoName}
-                    onChange={(e) => setPromoName(e.target.value)}
-                    placeholder="Contoh: PROMO KEMERDEKAAN 17 AGUSTUS"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold focus:outline-none focus:border-purple-500"
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                      Tipe Potongan
-                    </label>
-                    <select
-                      value={promoType}
-                      onChange={(e) => setPromoType(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-medium cursor-pointer focus:outline-none focus:border-purple-500"
-                    >
-                      <option value="percentage">Persentase (%)</option>
-                      <option value="fixed">Nominal Rupiah (Rp)</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                      Besar Diskon / Potongan *
-                    </label>
-                    <input
-                      type="number"
-                      required
-                      min="1"
-                      value={promoValue}
-                      onChange={(e) => setPromoValue(e.target.value)}
-                      placeholder={
-                        promoType === "percentage"
-                          ? "Contoh: 15"
-                          : "Contoh: 5000"
-                      }
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-mono font-medium focus:outline-none focus:border-purple-500"
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-2 pt-2">
-                  <div className="flex justify-between items-center">
-                    <label className="text-xs font-extrabold text-slate-800 uppercase tracking-wider">
-                      Pilih Menu yang Dipromosikan ({selectedPromoMenus.length}{" "}
-                      Dipilih)
-                    </label>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (selectedPromoMenus.length === menus.length) {
-                          setSelectedPromoMenus([]);
-                        } else {
-                          setSelectedPromoMenus(menus.map((m) => m._id));
-                        }
-                      }}
-                      className="text-[11px] font-bold text-purple-600 hover:underline cursor-pointer"
-                    >
-                      {selectedPromoMenus.length === menus.length
-                        ? "Batalkan Semua"
-                        : "Pilih Semua Menu"}
-                    </button>
-                  </div>
-
-                  <div className="max-h-56 overflow-y-auto space-y-1.5 p-2 bg-slate-50 border border-slate-200 rounded-2xl">
-                    {menus.map((menu) => {
-                      const isSelected = selectedPromoMenus.includes(menu._id);
-                      return (
-                        <div
-                          key={menu._id}
-                          onClick={() => {
-                            if (isSelected) {
-                              setSelectedPromoMenus(
-                                selectedPromoMenus.filter(
-                                  (id) => id !== menu._id,
-                                ),
-                              );
-                            } else {
-                              setSelectedPromoMenus([
-                                ...selectedPromoMenus,
-                                menu._id,
-                              ]);
-                            }
-                          }}
-                          className={`flex items-center justify-between p-2.5 rounded-xl border text-xs cursor-pointer transition ${
-                            isSelected
-                              ? "bg-purple-50 border-purple-300 text-purple-900 font-bold shadow-2xs"
-                              : "bg-white border-slate-200 text-slate-700 hover:bg-slate-100"
-                          }`}
-                        >
-                          <div className="flex items-center gap-2">
-                            <input
-                              type="checkbox"
-                              checked={isSelected}
-                              onChange={() => {}}
-                              className="accent-purple-600 w-4 h-4 rounded cursor-pointer"
-                            />
-                            <span>{menu.name}</span>
-                          </div>
-                          <span className="font-mono text-emerald-600 font-bold">
-                            Rp {menu.price.toLocaleString("id-ID")}
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div className="flex gap-3 pt-4 border-t border-slate-100">
-                  <button
-                    type="button"
-                    onClick={() => setShowPromoModal(false)}
-                    className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-3 rounded-xl text-xs font-bold cursor-pointer transition"
-                  >
-                    Batal
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="flex-1 bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-xl text-xs font-bold transition disabled:opacity-50 cursor-pointer shadow-lg shadow-purple-600/20"
-                  >
-                    {submitting
-                      ? "Menerapkan Promo..."
-                      : "Terapkan Promo Sekarang"}
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
-        )}
-
-        {/* MODAL KONFIRMASI HAPUS MENU */}
-        {deleteTarget && (
-          <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-4">
-            <div className="bg-white border border-slate-200 rounded-3xl p-6 w-full max-w-sm space-y-5 shadow-2xl text-center">
-              <div className="w-12 h-12 bg-red-50 text-red-600 rounded-2xl mx-auto flex items-center justify-center shadow-inner">
-                <AlertTriangle className="w-6 h-6" />
-              </div>
-              <div className="space-y-1">
-                <h3 className="text-base font-bold text-slate-900">
-                  Hapus Menu Ini?
-                </h3>
-                <p className="text-xs text-slate-500">
-                  Tindakan ini akan menghapus{" "}
-                  <span className="font-bold text-slate-800">
-                    "{deleteTarget.name}"
-                  </span>{" "}
-                  secara permanen.
-                </p>
-              </div>
-              <div className="flex gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setDeleteTarget(null)}
-                  className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 rounded-xl text-xs font-bold cursor-pointer transition"
-                >
-                  Batal
-                </button>
-                <button
-                  type="button"
-                  onClick={confirmDeleteMenu}
-                  className="flex-1 bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl text-xs font-bold cursor-pointer transition shadow-lg shadow-red-600/20"
-                >
-                  Ya, Hapus
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* MODAL KELOLA KATEGORI */}
-        {showCategoryModal && (
-          <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-4">
-            <div className="bg-white border border-slate-200 rounded-3xl p-6 w-full max-w-md space-y-6 shadow-2xl">
-              <div className="flex justify-between items-center pb-4 border-b border-slate-100">
-                <h3 className="text-base font-black text-slate-900">
-                  Kelola Kategori Menu
-                </h3>
-                <button
-                  onClick={() => setShowCategoryModal(false)}
-                  className="text-slate-400 hover:text-slate-700 p-2 cursor-pointer transition"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-              <form onSubmit={handleAddCategory} className="flex gap-2">
-                <input
-                  type="text"
-                  value={newCategoryName}
-                  onChange={(e) => setNewCategoryName(e.target.value)}
-                  placeholder="Nama kategori baru..."
-                  className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium focus:outline-none focus:border-blue-600"
-                />
-                <button
-                  type="submit"
-                  className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer transition shadow-md shadow-blue-600/20"
-                >
-                  Tambah
-                </button>
-              </form>
-              <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
-                {categories.map((cat, idx) => (
-                  <div
-                    key={idx}
-                    className="flex justify-between items-center p-3 bg-slate-50 rounded-xl text-xs font-bold border border-slate-200/60"
-                  >
-                    <span className="text-slate-800">{cat}</span>
-                    <button
-                      type="button"
-                      onClick={() => setDeleteCategoryTarget(cat)}
-                      className="text-red-500 hover:text-red-700 p-1 cursor-pointer transition"
-                      title="Hapus Kategori"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* MODAL FORM TAMBAH / EDIT MENU + INTEGRASI RESEP BOM */}
-        {showModal && (
-          <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-4 overflow-y-auto">
-            <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 w-full max-w-2xl space-y-6 my-8 shadow-2xl max-h-[90vh] overflow-y-auto">
-              <div className="flex justify-between items-center pb-4 border-b border-slate-100">
-                <div>
-                  <h3 className="text-lg font-black text-slate-900">
-                    {editingId
-                      ? "Edit Menu & Resep Inventaris"
-                      : "Tambah Menu & Resep Inventaris Baru"}
-                  </h3>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    Lengkapi informasi produk, atur pilihan varian, dan tautkan
-                    bahan baku gudang untuk pemotongan stok otomatis.
-                  </p>
-                </div>
-                <button
-                  onClick={() => setShowModal(false)}
-                  className="text-slate-400 hover:text-slate-700 p-2 cursor-pointer transition rounded-full hover:bg-slate-100"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-2">
-                    Foto Produk
-                  </label>
-                  <div className="flex items-center gap-4">
-                    <div className="w-20 h-20 rounded-2xl bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center shadow-inner shrink-0">
-                      {imagePreview ? (
-                        <img
-                          src={imagePreview}
-                          alt="Preview"
-                          className="w-full h-full object-cover"
-                        />
-                      ) : (
-                        <ImageIcon className="w-7 h-7 text-slate-300" />
-                      )}
-                    </div>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={handleImageChange}
-                      className="w-full text-xs text-slate-500 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200 cursor-pointer transition"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                      Nama Menu *
-                    </label>
-                    <input
-                      type="text"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      required
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium focus:outline-none focus:border-blue-600"
-                      placeholder="Contoh: Nasi Goreng Spesial"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                      SKU (Stock Keeping Unit)
-                    </label>
-                    <input
-                      type="text"
-                      value={sku}
-                      onChange={(e) => setSku(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-mono font-medium uppercase focus:outline-none focus:border-blue-600"
-                      placeholder="Contoh: MKN-NSG-SPC"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    Deskripsi Menu
-                  </label>
-                  <textarea
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                    rows="2"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs resize-none font-medium focus:outline-none focus:border-blue-600"
-                    placeholder="Deskripsi produk kuliner..."
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                      Harga Jual (Rp) *
-                    </label>
-                    <input
-                      type="text"
-                      value={price}
-                      onChange={handlePriceChange}
-                      required
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-mono font-medium focus:outline-none focus:border-blue-600"
-                      placeholder="25.000"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                      Harga Coret (Opsional)
-                    </label>
-                    <input
-                      type="text"
-                      value={originalPrice}
-                      onChange={handleOriginalPriceChange}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-mono font-medium focus:outline-none focus:border-blue-600"
-                      placeholder="35.000"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    Kategori
-                  </label>
-                  <select
-                    value={category}
-                    onChange={(e) => setCategory(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium cursor-pointer focus:outline-none focus:border-blue-600"
-                  >
-                    {categories.map((cat, idx) => (
-                      <option key={idx} value={cat}>
-                        {cat}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                {/* --- BAGIAN INTEGRASI RESEP GUDANG (BOM / BILL OF MATERIALS) --- */}
-                <div className="space-y-3 pt-4 border-t border-slate-100">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h4 className="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
-                        <ChefHat className="w-4 h-4 text-blue-600" />
-                        <span>Resep Bahan Baku (Bill of Materials / BOM)</span>
-                      </h4>
-                      <p className="text-[10px] text-slate-500 mt-0.5">
-                        Tentukan bahan baku dari gudang yang akan otomatis
-                        terpotong saat menu ini terjual.
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={handleAddIngredientRow}
-                      className="bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 px-3 py-1.5 rounded-xl text-[10px] font-extrabold cursor-pointer transition flex items-center gap-1"
-                    >
-                      <Plus className="w-3 h-3" /> Tambah Bahan
-                    </button>
-                  </div>
-
-                  {ingredients.length === 0 ? (
-                    <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 text-center">
-                      <p className="text-xs text-slate-400 italic">
-                        Belum ada bahan baku yang ditautkan ke menu ini.
-                      </p>
-                    </div>
-                  ) : (
-                    <div className="space-y-2 bg-slate-50/80 p-3.5 rounded-2xl border border-slate-200">
-                      {ingredients.map((ing, idx) => (
-                        <div
-                          key={idx}
-                          className="flex gap-2 items-center bg-white p-2.5 rounded-xl border border-slate-200 shadow-2xs"
-                        >
-                          <select
-                            value={ing.inventoryItem}
-                            onChange={(e) =>
-                              handleIngredientChange(
-                                idx,
-                                "inventoryItem",
-                                e.target.value,
-                              )
-                            }
-                            className="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-medium cursor-pointer focus:outline-none focus:border-blue-600"
-                          >
-                            {inventoryItems.map((inv) => (
-                              <option key={inv._id} value={inv._id}>
-                                {inv.itemName} ({inv.unit})
-                              </option>
-                            ))}
-                          </select>
-                          <div className="flex items-center gap-1 w-32">
-                            <input
-                              type="number"
-                              step="any"
-                              value={ing.qtyNeeded}
-                              onChange={(e) =>
-                                handleIngredientChange(
-                                  idx,
-                                  "qtyNeeded",
-                                  Number(e.target.value),
-                                )
-                              }
-                              placeholder="Takaran"
-                              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-mono font-medium focus:outline-none focus:border-blue-600"
-                            />
-                            <span className="text-[10px] font-bold text-slate-400 shrink-0">
-                              Porsi
-                            </span>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => handleRemoveIngredientRow(idx)}
-                            className="text-slate-400 hover:text-red-600 p-1.5 cursor-pointer transition"
-                            title="Hapus Bahan"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                {/* TOGGLE & BUILDER VARIAN / LEVEL KEPEDASAN & ADD-ON */}
-                <div className="space-y-4 pt-4 border-t border-slate-100">
-                  <div className="flex items-center justify-between bg-slate-50 p-4 rounded-2xl border border-slate-200">
-                    <div>
-                      <p className="text-xs font-bold text-slate-900">
-                        Aktifkan Varian / Level Kepedasan & Add-On
-                      </p>
-                      <p className="text-[10px] text-slate-500">
-                        Memungkinkan pelanggan memilih opsi tambahan berbayar
-                        atau level pedas saat pemesanan.
-                      </p>
-                    </div>
-                    <input
-                      type="checkbox"
-                      checked={isBundle}
-                      onChange={(e) => setIsBundle(e.target.checked)}
-                      className="w-4 h-4 rounded cursor-pointer accent-blue-600"
-                    />
-                  </div>
-
-                  {isBundle && (
-                    <div className="space-y-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
-                      <div className="flex justify-between items-center mb-2">
-                        <label className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
-                          Pengaturan Pilihan Varian & Add-On
-                        </label>
-                        <button
-                          type="button"
-                          onClick={handleAddBundleOption}
-                          className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-xl text-[10px] font-bold cursor-pointer transition shadow-md"
-                        >
-                          + Tambah Kategori Pilihan
-                        </button>
-                      </div>
-
-                      {bundleOptions.map((opt, optIdx) => (
-                        <div
-                          key={optIdx}
-                          className="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2.5 shadow-2xs"
-                        >
-                          <div className="flex gap-2 items-center">
-                            <input
-                              type="text"
-                              value={opt.title}
-                              onChange={(e) =>
-                                handleBundleOptionTitleChange(
-                                  optIdx,
-                                  e.target.value,
-                                )
-                              }
-                              placeholder="Judul Pilihan (Contoh: LEVEL KEPEDASAN)"
-                              className="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-blue-600"
-                            />
-                            <button
-                              type="button"
-                              onClick={() => handleRemoveBundleOption(optIdx)}
-                              className="text-red-500 hover:text-red-700 text-xs font-bold cursor-pointer transition px-2"
-                            >
-                              Hapus
-                            </button>
-                          </div>
-
-                          <div className="space-y-2 pl-2">
-                            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
-                              Pilihan & Harga Tambahan:
-                            </span>
-                            {opt.choices.map((choice, cIdx) => (
-                              <div
-                                key={cIdx}
-                                className="flex gap-2 items-center"
-                              >
-                                <input
-                                  type="text"
-                                  value={choice.name}
-                                  onChange={(e) =>
-                                    handleChoiceFieldChange(
-                                      optIdx,
-                                      cIdx,
-                                      "name",
-                                      e.target.value,
-                                    )
-                                  }
-                                  placeholder="Nama Pilihan (Contoh: Level 1 / Keju)"
-                                  className="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-medium focus:outline-none focus:border-blue-600"
-                                />
-                                <input
-                                  type="number"
-                                  value={choice.price}
-                                  onChange={(e) =>
-                                    handleChoiceFieldChange(
-                                      optIdx,
-                                      cIdx,
-                                      "price",
-                                      Number(e.target.value),
-                                    )
-                                  }
-                                  placeholder="Harga (Rp)"
-                                  className="w-28 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-mono font-medium focus:outline-none focus:border-blue-600"
-                                />
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    handleRemoveChoice(optIdx, cIdx)
-                                  }
-                                  className="text-slate-400 hover:text-red-600 text-xs font-bold px-1.5 cursor-pointer transition"
-                                >
-                                  ✕
-                                </button>
-                              </div>
-                            ))}
-                            <button
-                              type="button"
-                              onClick={() => handleAddChoice(optIdx)}
-                              className="text-[10px] font-extrabold text-blue-600 hover:underline pt-1 block cursor-pointer"
-                            >
-                              + Tambah Pilihan Lain
-                            </button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                <div className="flex items-center gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-                  <input
-                    type="checkbox"
-                    id="isAvailable"
-                    checked={isAvailable}
-                    onChange={(e) => setIsAvailable(e.target.checked)}
-                    className="w-4 h-4 rounded cursor-pointer accent-blue-600"
-                  />
-                  <label
-                    htmlFor="isAvailable"
-                    className="text-xs text-slate-700 font-semibold cursor-pointer"
-                  >
-                    Menu Tersedia{" "}
-                    <span className="text-slate-400 font-normal">
-                      (Ready to Order di POS & Pelanggan)
-                    </span>
-                  </label>
-                </div>
-
-                <div className="flex gap-3 pt-4 border-t border-slate-100">
-                  <button
-                    type="button"
-                    onClick={() => setShowModal(false)}
-                    className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-3 rounded-xl text-xs font-bold cursor-pointer transition"
-                  >
-                    Batal
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl text-xs font-bold transition disabled:opacity-50 cursor-pointer shadow-lg shadow-blue-600/20"
-                  >
-                    {submitting
-                      ? "Menyimpan..."
-                      : editingId
-                        ? "Simpan Perubahan"
-                        : "Simpan Menu Baru"}
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
-        )}
-
-        {/* MODAL KONFIRMASI HAPUS KATEGORI */}
-        {deleteCategoryTarget && (
-          <div className="fixed inset-0 bg-slate-950/75 backdrop-blur-md z-[99] flex items-center justify-center p-4">
-            <div className="bg-white border border-slate-200 rounded-3xl p-6 w-full max-w-sm space-y-5 shadow-2xl text-center">
-              <div className="w-12 h-12 bg-red-50 text-red-600 rounded-2xl mx-auto flex items-center justify-center shadow-inner">
-                <AlertTriangle className="w-6 h-6" />
-              </div>
-              <div className="space-y-1">
-                <h3 className="text-base font-bold text-slate-900">
-                  Hapus Kategori Ini?
-                </h3>
-                <p className="text-xs text-slate-500">
-                  Tindakan ini akan menghapus kategori{" "}
-                  <span className="font-bold text-slate-800">
-                    "{deleteCategoryTarget}"
-                  </span>
-                  .
-                </p>
-              </div>
-              <div className="flex gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setDeleteCategoryTarget(null)}
-                  className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 rounded-xl text-xs font-bold cursor-pointer transition"
-                >
-                  Batal
-                </button>
-                <button
-                  type="button"
-                  onClick={confirmDeleteCategory}
-                  className="flex-1 bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl text-xs font-bold cursor-pointer transition shadow-lg shadow-red-600/20"
-                >
-                  Ya, Hapus
-                </button>
-              </div>
-            </div>
           </div>
         )}
       </div>

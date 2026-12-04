@@ -173,43 +173,43 @@ export default function ExecutiveDashboard() {
   }));
 
   const paymentComparisonBarData = [
-    { name: "QRIS Digital", revenue: qrisTotalRevenue, fill: "#2563eb" },
+    { name: "QRIS Digital", revenue: qrisTotalRevenue, fill: "#18181b" },
     { name: "Tunai / Cash", revenue: cashTotalRevenue, fill: "#16a34a" },
   ];
 
   return (
-    <div className="min-h-screen bg-sky-50/40 text-slate-900 pb-20 p-6 md:p-10 space-y-8">
-      {/* HERO BANNER EXECUTIVE - Nuansa Biru Terang */}
-      <div className="relative bg-gradient-to-r from-blue-700 to-blue-900 text-white py-10 px-6 md:px-12 overflow-hidden rounded-[2.5rem] shadow-xl">
+    <div className="min-h-screen bg-zinc-50 text-slate-900 pb-20 p-6 md:p-10 space-y-8">
+      {/* HERO BANNER EXECUTIVE - Nuansa Hitam Elegan */}
+      <div className="relative bg-gradient-to-r from-zinc-900 via-neutral-900 to-black text-white py-10 px-6 md:px-12 overflow-hidden rounded-[2.5rem] shadow-xl border border-zinc-800/80">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-20 filter brightness-50 scale-105 pointer-events-none"
+          className="absolute inset-0 bg-cover bg-center opacity-20 filter brightness-50 grayscale scale-105 pointer-events-none"
           style={{
             backgroundImage: `url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1920&q=80')`,
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-950/80 via-blue-900/40 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-zinc-950/60 to-transparent pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 bg-white/15 border border-white/25 px-3 py-1 rounded-full text-[11px] font-bold text-sky-100 shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-sky-200" />
+            <div className="inline-flex items-center gap-1.5 bg-white/10 border border-white/20 px-3 py-1 rounded-full text-[11px] font-bold text-zinc-200 shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 text-zinc-300" />
               <span>Executive Business Intelligence</span>
             </div>
             <h1 className="text-2xl md:text-3xl font-black tracking-tight text-white">
               Dashboard Utama Pemilik
             </h1>
-            <p className="text-xs md:text-sm text-sky-100 max-w-lg leading-relaxed">
+            <p className="text-xs md:text-sm text-zinc-300 max-w-lg leading-relaxed">
               Pantau laporan keuangan, pergerakan omset, kategori menu terlaris,
               dan metrik performa restoran secara menyeluruh.
             </p>
           </div>
 
-          <div className="bg-white/10 backdrop-blur-xl border border-white/20 p-4 rounded-3xl flex items-center gap-4 shadow-xl">
-            <div className="w-12 h-12 rounded-2xl bg-white text-blue-900 flex items-center justify-center font-black shadow-sm">
+          <div className="bg-white/10 backdrop-blur-xl border border-white/15 p-4 rounded-3xl flex items-center gap-4 shadow-xl">
+            <div className="w-12 h-12 rounded-2xl bg-white text-zinc-900 flex items-center justify-center font-black shadow-sm">
               <DollarSign className="w-6 h-6" />
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-wider text-sky-200 font-bold">
+              <p className="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">
                 Total Akumulasi Omset
               </p>
               <p className="text-base md:text-lg font-black font-mono text-white">
@@ -222,7 +222,7 @@ export default function ExecutiveDashboard() {
 
       {loading ? (
         <div className="flex flex-col items-center justify-center py-24 space-y-3">
-          <div className="w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
+          <div className="w-8 h-8 border-4 border-zinc-200 border-t-zinc-900 rounded-full animate-spin"></div>
           <p className="text-xs text-slate-500 font-medium">
             Memuat data analitik eksekutif...
           </p>
@@ -252,10 +252,10 @@ export default function ExecutiveDashboard() {
 
             <div className="bg-white border border-slate-200/80 p-5 rounded-3xl shadow-xs space-y-2">
               <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold border border-blue-100">
+                <div className="w-10 h-10 rounded-2xl bg-zinc-100 text-zinc-900 flex items-center justify-center font-bold border border-zinc-200">
                   <Percent className="w-5 h-5" />
                 </div>
-                <span className="text-[10px] font-extrabold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
+                <span className="text-[10px] font-extrabold text-zinc-800 bg-zinc-100 px-2.5 py-0.5 rounded-full border border-zinc-200">
                   Fee {serviceFeePercentage}%
                 </span>
               </div>
@@ -290,10 +290,10 @@ export default function ExecutiveDashboard() {
 
             <div className="bg-white border border-slate-200/80 p-5 rounded-3xl shadow-xs space-y-2">
               <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center font-bold border border-sky-100">
+                <div className="w-10 h-10 rounded-2xl bg-zinc-100 text-zinc-900 flex items-center justify-center font-bold border border-zinc-200">
                   <TrendingUp className="w-5 h-5" />
                 </div>
-                <span className="text-[10px] font-extrabold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-200">
+                <span className="text-[10px] font-extrabold text-zinc-800 bg-zinc-100 px-2.5 py-0.5 rounded-full border border-zinc-200">
                   Rata-rata
                 </span>
               </div>
@@ -313,7 +313,7 @@ export default function ExecutiveDashboard() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-slate-200/80 p-6 rounded-3xl shadow-xs">
               <div>
                 <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
-                  <Activity className="w-5 h-5 text-blue-600" />
+                  <Activity className="w-5 h-5 text-zinc-900" />
                   Grafik Performa & Tren Penjualan Restoran
                 </h3>
                 <p className="text-xs text-slate-500">
@@ -323,13 +323,13 @@ export default function ExecutiveDashboard() {
               </div>
 
               {/* Filter Rentang Waktu Grafik */}
-              <div className="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
+              <div className="flex items-center gap-1.5 bg-zinc-100 p-1.5 rounded-2xl border border-zinc-200">
                 <button
                   onClick={() => setChartTimeRange("week")}
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                     chartTimeRange === "week"
-                      ? "bg-blue-600 text-white shadow-sm"
-                      : "text-slate-600 hover:bg-white"
+                      ? "bg-zinc-900 text-white shadow-sm"
+                      : "text-zinc-600 hover:bg-white"
                   }`}
                 >
                   Seminggu
@@ -338,8 +338,8 @@ export default function ExecutiveDashboard() {
                   onClick={() => setChartTimeRange("month")}
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                     chartTimeRange === "month"
-                      ? "bg-blue-600 text-white shadow-sm"
-                      : "text-slate-600 hover:bg-white"
+                      ? "bg-zinc-900 text-white shadow-sm"
+                      : "text-zinc-600 hover:bg-white"
                   }`}
                 >
                   Sebulan
@@ -348,8 +348,8 @@ export default function ExecutiveDashboard() {
                   onClick={() => setChartTimeRange("all")}
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                     chartTimeRange === "all"
-                      ? "bg-blue-600 text-white shadow-sm"
-                      : "text-slate-600 hover:bg-white"
+                      ? "bg-zinc-900 text-white shadow-sm"
+                      : "text-zinc-600 hover:bg-white"
                   }`}
                 >
                   Semua
@@ -363,7 +363,7 @@ export default function ExecutiveDashboard() {
               <div className="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-xs space-y-4">
                 <div>
                   <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                    <TrendingUp className="w-4 h-4 text-blue-600" />
+                    <TrendingUp className="w-4 h-4 text-zinc-900" />
                     Kurva Tren Penjualan
                   </h4>
                   <p className="text-[11px] text-slate-400">
@@ -383,12 +383,12 @@ export default function ExecutiveDashboard() {
                         >
                           <stop
                             offset="5%"
-                            stopColor="#2563eb"
-                            stopOpacity={0.3}
+                            stopColor="#18181b"
+                            stopOpacity={0.28}
                           />
                           <stop
                             offset="95%"
-                            stopColor="#2563eb"
+                            stopColor="#18181b"
                             stopOpacity={0.0}
                           />
                         </linearGradient>
@@ -416,7 +416,7 @@ export default function ExecutiveDashboard() {
                       <Area
                         type="monotone"
                         dataKey="sales"
-                        stroke="#2563eb"
+                        stroke="#18181b"
                         strokeWidth={2.5}
                         fillOpacity={1}
                         fill="url(#colorSalesOwner)"
@@ -430,7 +430,7 @@ export default function ExecutiveDashboard() {
               <div className="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-xs space-y-4">
                 <div>
                   <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                    <BarChart3 className="w-4 h-4 text-blue-600" />
+                    <BarChart3 className="w-4 h-4 text-zinc-900" />
                     Omset Kategori Menu
                   </h4>
                   <p className="text-[11px] text-slate-400">
@@ -466,7 +466,7 @@ export default function ExecutiveDashboard() {
                       />
                       <Bar
                         dataKey="revenue"
-                        fill="#3b82f6"
+                        fill="#27272a"
                         radius={[10, 10, 0, 0]}
                       />
                     </BarChart>
@@ -478,7 +478,7 @@ export default function ExecutiveDashboard() {
               <div className="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-xs space-y-4">
                 <div>
                   <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                    <Wallet className="w-4 h-4 text-blue-600" />
+                    <Wallet className="w-4 h-4 text-zinc-900" />
                     QRIS Digital vs Tunai (Cash)
                   </h4>
                   <p className="text-[11px] text-slate-400">

@@ -135,25 +135,25 @@ export default function DashboardLayout() {
   const isActive = (path) => location.pathname === path;
 
   return (
-    <div className="min-h-screen bg-sky-50/40 flex overflow-hidden font-sans antialiased text-slate-900">
-      {/* Sidebar Berpola Dropdown & Framer Motion - Diperbarui dengan palet biru terang */}
-      <aside className="w-68 bg-gradient-to-b from-blue-900 to-blue-950 border-r border-blue-800/60 flex flex-col justify-between p-5 shrink-0 h-screen sticky top-0 shadow-xl overflow-y-auto scrollbar-none text-white">
+    <div className="min-h-screen bg-zinc-50 flex overflow-hidden font-sans antialiased text-slate-900">
+      {/* Sidebar Berpola Dropdown & Framer Motion - Palet Hitam Elegan */}
+      <aside className="w-68 bg-gradient-to-b from-zinc-900 via-neutral-900 to-black border-r border-zinc-800/80 flex flex-col justify-between p-5 shrink-0 h-screen sticky top-0 shadow-xl overflow-y-auto scrollbar-none text-white">
         <div className="space-y-6">
           {/* Logo & Brand Header */}
           <div className="px-3 pt-2 space-y-3">
-            <div className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md border border-white/25 px-3.5 py-1.5 rounded-full text-[10px] font-black text-sky-100 tracking-wider shadow-2xs">
-              <Sparkles className="w-3 h-3 text-sky-200" />
+            <div className="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-full text-[10px] font-black text-zinc-200 tracking-wider shadow-2xs">
+              <Sparkles className="w-3 h-3 text-zinc-300" />
               <span>Swift Control Center</span>
             </div>
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-white text-blue-900 border border-white/30 flex items-center justify-center font-black shadow-sm">
-                <Store className="w-5 h-5 text-blue-600" />
+              <div className="w-10 h-10 rounded-2xl bg-white text-zinc-900 border border-white/30 flex items-center justify-center font-black shadow-sm">
+                <Store className="w-5 h-5 text-zinc-900" />
               </div>
               <div>
                 <h1 className="text-sm font-black tracking-tight text-white">
                   Swift Ordering
                 </h1>
-                <p className="text-[11px] text-sky-100 font-medium flex items-center gap-1">
+                <p className="text-[11px] text-zinc-400 font-medium flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                   POS Engine Active
                 </p>
@@ -169,12 +169,12 @@ export default function DashboardLayout() {
                 onClick={() => toggleDropdown("main")}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-extrabold transition-all duration-200 cursor-pointer ${
                   openDropdowns.main
-                    ? "bg-white/15 text-white shadow-sm border border-white/20"
-                    : "text-sky-100 hover:bg-white/10 hover:text-white"
+                    ? "bg-white/10 text-white shadow-sm border border-white/15"
+                    : "text-zinc-300 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <BarChart3 className="w-4 h-4 text-sky-200" />
+                  <BarChart3 className="w-4 h-4 text-zinc-300" />
                   <span>Menu Utama</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -186,8 +186,8 @@ export default function DashboardLayout() {
                   <ChevronDown
                     className={`w-4 h-4 transition-transform duration-300 ease-in-out ${
                       openDropdowns.main
-                        ? "rotate-180 text-sky-200"
-                        : "text-sky-200/70"
+                        ? "rotate-180 text-zinc-200"
+                        : "text-zinc-500"
                     }`}
                   />
                 </div>
@@ -202,7 +202,7 @@ export default function DashboardLayout() {
                     transition={{ duration: 0.3, ease: "easeInOut" }}
                     className="overflow-hidden"
                   >
-                    <div className="pl-3.5 ml-3.5 border-l border-white/20 space-y-1 pt-1">
+                    <div className="pl-3.5 ml-3.5 border-l border-zinc-700/70 space-y-1 pt-1">
                       <button
                         onClick={() => {
                           setNewOrdersCount(0);
@@ -210,8 +210,8 @@ export default function DashboardLayout() {
                         }}
                         className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${
                           isActive("/dashboard")
-                            ? "bg-white text-blue-950 shadow-md scale-[0.98]"
-                            : "text-sky-100 hover:text-white hover:bg-white/10"
+                            ? "bg-white text-zinc-950 shadow-md scale-[0.98]"
+                            : "text-zinc-300 hover:text-white hover:bg-white/10"
                         }`}
                       >
                         <div className="flex items-center gap-2.5">
@@ -236,19 +236,19 @@ export default function DashboardLayout() {
                 onClick={() => toggleDropdown("operational")}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-extrabold transition-all duration-200 cursor-pointer ${
                   openDropdowns.operational
-                    ? "bg-white/15 text-white shadow-sm border border-white/20"
-                    : "text-sky-100 hover:bg-white/10 hover:text-white"
+                    ? "bg-white/10 text-white shadow-sm border border-white/15"
+                    : "text-zinc-300 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <PlusCircle className="w-4 h-4 text-emerald-300" />
+                  <PlusCircle className="w-4 h-4 text-emerald-400" />
                   <span>Operasional Kasir</span>
                 </div>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-300 ease-in-out ${
                     openDropdowns.operational
-                      ? "rotate-180 text-emerald-300"
-                      : "text-sky-200/70"
+                      ? "rotate-180 text-emerald-400"
+                      : "text-zinc-500"
                   }`}
                 />
               </button>
@@ -262,13 +262,13 @@ export default function DashboardLayout() {
                     transition={{ duration: 0.3, ease: "easeInOut" }}
                     className="overflow-hidden"
                   >
-                    <div className="pl-3.5 ml-3.5 border-l border-white/20 space-y-1 pt-1">
+                    <div className="pl-3.5 ml-3.5 border-l border-zinc-700/70 space-y-1 pt-1">
                       <button
                         onClick={() => navigate("/dashboard/pos")}
                         className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${
                           isActive("/dashboard/pos")
-                            ? "bg-white text-blue-950 shadow-md scale-[0.98]"
-                            : "text-sky-100 hover:text-white hover:bg-white/10"
+                            ? "bg-white text-zinc-950 shadow-md scale-[0.98]"
+                            : "text-zinc-300 hover:text-white hover:bg-white/10"
                         }`}
                       >
                         <PlusCircle className="w-3.5 h-3.5 text-emerald-400" />
@@ -286,19 +286,19 @@ export default function DashboardLayout() {
                 onClick={() => toggleDropdown("management")}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-extrabold transition-all duration-200 cursor-pointer ${
                   openDropdowns.management
-                    ? "bg-white/15 text-white shadow-sm border border-white/20"
-                    : "text-sky-100 hover:bg-white/10 hover:text-white"
+                    ? "bg-white/10 text-white shadow-sm border border-white/15"
+                    : "text-zinc-300 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <Boxes className="w-4 h-4 text-sky-200" />
+                  <Boxes className="w-4 h-4 text-zinc-300" />
                   <span>Manajemen Restoran</span>
                 </div>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-300 ease-in-out ${
                     openDropdowns.management
-                      ? "rotate-180 text-sky-200"
-                      : "text-sky-200/70"
+                      ? "rotate-180 text-zinc-200"
+                      : "text-zinc-500"
                   }`}
                 />
               </button>
@@ -312,13 +312,13 @@ export default function DashboardLayout() {
                     transition={{ duration: 0.3, ease: "easeInOut" }}
                     className="overflow-hidden"
                   >
-                    <div className="pl-3.5 ml-3.5 border-l border-white/20 space-y-1 pt-1">
+                    <div className="pl-3.5 ml-3.5 border-l border-zinc-700/70 space-y-1 pt-1">
                       <button
                         onClick={() => navigate("/dashboard/menu")}
                         className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${
                           isActive("/dashboard/menu")
-                            ? "bg-white text-blue-950 shadow-md scale-[0.98]"
-                            : "text-sky-100 hover:text-white hover:bg-white/10"
+                            ? "bg-white text-zinc-950 shadow-md scale-[0.98]"
+                            : "text-zinc-300 hover:text-white hover:bg-white/10"
                         }`}
                       >
                         <UtensilsCrossed className="w-3.5 h-3.5" />
@@ -329,8 +329,8 @@ export default function DashboardLayout() {
                         onClick={() => navigate("/dashboard/tables")}
                         className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${
                           isActive("/dashboard/tables")
-                            ? "bg-white text-blue-950 shadow-md scale-[0.98]"
-                            : "text-sky-100 hover:text-white hover:bg-white/10"
+                            ? "bg-white text-zinc-950 shadow-md scale-[0.98]"
+                            : "text-zinc-300 hover:text-white hover:bg-white/10"
                         }`}
                       >
                         <TableProperties className="w-3.5 h-3.5" />
@@ -348,19 +348,19 @@ export default function DashboardLayout() {
                 onClick={() => toggleDropdown("system")}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-extrabold transition-all duration-200 cursor-pointer ${
                   openDropdowns.system
-                    ? "bg-white/15 text-white shadow-sm border border-white/20"
-                    : "text-sky-100 hover:bg-white/10 hover:text-white"
+                    ? "bg-white/10 text-white shadow-sm border border-white/15"
+                    : "text-zinc-300 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <Settings2 className="w-4 h-4 text-sky-200" />
+                  <Settings2 className="w-4 h-4 text-zinc-300" />
                   <span>Sistem & Akun</span>
                 </div>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-300 ease-in-out ${
                     openDropdowns.system
-                      ? "rotate-180 text-sky-200"
-                      : "text-sky-200/70"
+                      ? "rotate-180 text-zinc-200"
+                      : "text-zinc-500"
                   }`}
                 />
               </button>
@@ -374,13 +374,13 @@ export default function DashboardLayout() {
                     transition={{ duration: 0.3, ease: "easeInOut" }}
                     className="overflow-hidden"
                   >
-                    <div className="pl-3.5 ml-3.5 border-l border-white/20 space-y-1 pt-1">
+                    <div className="pl-3.5 ml-3.5 border-l border-zinc-700/70 space-y-1 pt-1">
                       <button
                         onClick={() => navigate("/dashboard/profile")}
                         className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${
                           isActive("/dashboard/profile")
-                            ? "bg-white text-blue-950 shadow-md scale-[0.98]"
-                            : "text-sky-100 hover:text-white hover:bg-white/10"
+                            ? "bg-white text-zinc-950 shadow-md scale-[0.98]"
+                            : "text-zinc-300 hover:text-white hover:bg-white/10"
                         }`}
                       >
                         <UserCheck className="w-3.5 h-3.5" />
@@ -395,17 +395,17 @@ export default function DashboardLayout() {
         </div>
 
         {/* Bagian Bawah Sidebar: Profil Ringkas, Layar Penuh & Keluar */}
-        <div className="pt-4 border-t border-blue-800/60 space-y-2">
-          <div className="px-3 py-2 bg-white/10 backdrop-blur-md rounded-2xl border border-white/15 flex items-center gap-3 mb-2 shadow-inner">
-            <div className="w-8 h-8 rounded-xl bg-white/20 text-white flex items-center justify-center font-bold text-xs shrink-0">
+        <div className="pt-4 border-t border-zinc-800/80 space-y-2">
+          <div className="px-3 py-2 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 flex items-center gap-3 mb-2 shadow-inner">
+            <div className="w-8 h-8 rounded-xl bg-white/15 text-white flex items-center justify-center font-bold text-xs shrink-0">
               {adminName.charAt(0).toUpperCase()}
             </div>
             <div className="min-w-0">
               <p className="text-xs font-extrabold text-white truncate">
                 {adminName}
               </p>
-              <p className="text-[10px] text-sky-200 font-medium truncate flex items-center gap-1">
-                <ShieldCheck className="w-3 h-3 text-emerald-300 inline" /> Sesi
+              <p className="text-[10px] text-zinc-400 font-medium truncate flex items-center gap-1">
+                <ShieldCheck className="w-3 h-3 text-emerald-400 inline" /> Sesi
                 Kasir Aktif
               </p>
             </div>
@@ -413,16 +413,16 @@ export default function DashboardLayout() {
 
           <button
             onClick={toggleFullscreen}
-            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-sky-100 hover:bg-white/10 hover:text-white transition cursor-pointer"
+            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-zinc-300 hover:bg-white/10 hover:text-white transition cursor-pointer"
           >
             {isFullscreen ? (
               <>
-                <Minimize2 className="w-4 h-4 text-sky-200" />
+                <Minimize2 className="w-4 h-4 text-zinc-400" />
                 <span>Keluar Fullscreen</span>
               </>
             ) : (
               <>
-                <Maximize2 className="w-4 h-4 text-sky-200" />
+                <Maximize2 className="w-4 h-4 text-zinc-400" />
                 <span>Layar Penuh</span>
               </>
             )}
@@ -430,7 +430,7 @@ export default function DashboardLayout() {
 
           <button
             onClick={() => setShowLogoutModal(true)}
-            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-red-300 hover:bg-red-500/20 hover:text-red-200 transition cursor-pointer"
+            className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold text-red-400 hover:bg-red-500/15 hover:text-red-300 transition cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
             <span>Keluar Sistem</span>
@@ -439,13 +439,13 @@ export default function DashboardLayout() {
       </aside>
 
       {/* Konten Utama */}
-      <main className="flex-1 h-screen overflow-y-auto bg-sky-50/40">
+      <main className="flex-1 h-screen overflow-y-auto bg-zinc-50">
         <Outlet />
       </main>
 
       {/* MODAL KONFIRMASI LOGOUT */}
       {showLogoutModal && (
-        <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-md z-50 flex items-center justify-center p-4">
           <div className="bg-white border border-slate-200 rounded-3xl p-6 w-full max-w-sm space-y-5 shadow-2xl text-center animate-fadeIn">
             <div className="w-12 h-12 bg-red-50 text-red-600 rounded-2xl mx-auto flex items-center justify-center">
               <AlertTriangle className="w-6 h-6" />

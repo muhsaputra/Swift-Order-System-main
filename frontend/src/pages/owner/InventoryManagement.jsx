@@ -4,7 +4,6 @@ import {
   Plus,
   AlertTriangle,
   Search,
-  RefreshCw,
   Layers,
   DollarSign,
   X,
@@ -26,7 +25,7 @@ export default function InventoryManagement() {
 
   // State Pagination
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 8; // Anda bisa mengubah jumlah item per halaman di sini
+  const itemsPerPage = 8;
 
   // State Modal Tambah Barang
   const [showAddModal, setShowAddModal] = useState(false);
@@ -152,22 +151,22 @@ export default function InventoryManagement() {
   );
 
   return (
-    <div className="p-6 lg:p-10 space-y-8 max-w-7xl mx-auto font-sans antialiased text-slate-900 bg-sky-50/40 min-h-screen">
-      {/* HERO BANNER HIGH-LEVEL - Nuansa Biru Terang */}
-      <div className="relative bg-gradient-to-r from-blue-700 to-blue-900 rounded-[2.5rem] p-8 lg:p-10 text-white shadow-xl overflow-hidden border border-blue-600/40">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-sky-400/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div className="p-6 lg:p-10 space-y-8 max-w-7xl mx-auto font-sans antialiased text-slate-900 bg-slate-50/60 min-h-screen">
+      {/* HERO BANNER - Tema Hitam Elegan */}
+      <div className="relative bg-gradient-to-r from-neutral-900 via-zinc-900 to-black rounded-[2.5rem] p-8 lg:p-10 text-white shadow-xl overflow-hidden border border-neutral-800">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-neutral-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 px-3.5 py-1.5 rounded-full text-[11px] font-black text-sky-100 tracking-wider shadow-2xs">
-              <Boxes className="w-3.5 h-3.5 animate-pulse text-sky-200" />
+            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-full text-[11px] font-black text-neutral-200 tracking-wider shadow-2xs">
+              <Boxes className="w-3.5 h-3.5 animate-pulse text-neutral-300" />
               <span>WAREHOUSE & INVENTORY CONTROL</span>
             </div>
             <h1 className="text-3xl lg:text-4xl font-black tracking-tight text-white">
               Manajemen Stok & Bahan Baku
             </h1>
-            <p className="text-xs lg:text-sm text-sky-100 font-medium max-w-2xl leading-relaxed">
+            <p className="text-xs lg:text-sm text-neutral-300 font-medium max-w-2xl leading-relaxed">
               Pusat kendali inventaris restoran. Pantau ketersediaan stok secara
               real-time, kelola batas minimum peringatan, dan sinkronkan
               pembelian restock otomatis ke Laporan Keuangan.
@@ -176,21 +175,21 @@ export default function InventoryManagement() {
 
           <button
             onClick={() => setShowAddModal(true)}
-            className="flex items-center justify-center gap-2.5 px-6 py-4 bg-white hover:bg-sky-50 text-blue-900 rounded-2xl text-xs font-black shadow-xl transition-all duration-300 hover:scale-[1.02] active:scale-95 cursor-pointer shrink-0"
+            className="flex items-center justify-center gap-2.5 px-6 py-4 bg-white hover:bg-neutral-100 text-neutral-900 rounded-2xl text-xs font-black shadow-xl transition-all duration-300 hover:scale-[1.02] active:scale-95 cursor-pointer shrink-0"
           >
-            <Plus className="w-4 h-4 text-blue-600" />
+            <Plus className="w-4 h-4 text-neutral-900" />
             <span>Tambah Bahan Baku</span>
           </button>
         </div>
 
         {/* STATISTIK OVERVIEW CARDS */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 pt-6 border-t border-white/15">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 pt-6 border-t border-white/10">
           <div className="flex items-center gap-4 bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15 shadow-inner">
-            <div className="w-12 h-12 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-sky-200">
+            <div className="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-neutral-200">
               <Layers className="w-6 h-6" />
             </div>
             <div>
-              <p className="text-[10px] font-black uppercase tracking-wider text-sky-200">
+              <p className="text-[10px] font-black uppercase tracking-wider text-neutral-300">
                 Total Jenis Barang
               </p>
               <p className="text-xl font-black text-white">
@@ -204,7 +203,7 @@ export default function InventoryManagement() {
               <AlertTriangle className="w-6 h-6" />
             </div>
             <div>
-              <p className="text-[10px] font-black uppercase tracking-wider text-sky-200">
+              <p className="text-[10px] font-black uppercase tracking-wider text-neutral-300">
                 Stok Menipis / Habis
               </p>
               <p className="text-xl font-black text-white">
@@ -218,7 +217,7 @@ export default function InventoryManagement() {
               <DollarSign className="w-6 h-6" />
             </div>
             <div>
-              <p className="text-[10px] font-black uppercase tracking-wider text-sky-200">
+              <p className="text-[10px] font-black uppercase tracking-wider text-neutral-300">
                 Estimasi Valuasi Aset Stok
               </p>
               <p className="text-lg font-black text-white">
@@ -240,7 +239,7 @@ export default function InventoryManagement() {
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-4 py-2.5 rounded-xl text-xs font-black transition-all duration-200 cursor-pointer whitespace-nowrap ${
                     selectedCategory === cat
-                      ? "bg-blue-600 text-white shadow-md shadow-blue-600/20"
+                      ? "bg-neutral-900 text-white shadow-md shadow-neutral-900/20"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
@@ -257,7 +256,7 @@ export default function InventoryManagement() {
               placeholder="Cari nama bahan atau kategori..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-600 transition-all shadow-inner"
+              className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-neutral-900 transition-all shadow-inner"
             />
           </div>
         </div>
@@ -295,7 +294,7 @@ export default function InventoryManagement() {
                     >
                       <td className="py-4 px-4 flex items-center gap-3.5">
                         <div className="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 font-black flex items-center justify-center shrink-0 shadow-inner">
-                          <Package className="w-5 h-5 text-blue-600" />
+                          <Package className="w-5 h-5 text-neutral-900" />
                         </div>
                         <div>
                           <p className="font-extrabold text-slate-900 text-sm">
@@ -308,7 +307,7 @@ export default function InventoryManagement() {
                       </td>
                       <td className="py-4 px-4">
                         <span className="inline-flex items-center gap-1.5 bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg text-[11px] font-bold">
-                          <Tag className="w-3 h-3 text-blue-600" />
+                          <Tag className="w-3 h-3 text-neutral-900" />
                           {item.category}
                         </span>
                       </td>
@@ -345,9 +344,9 @@ export default function InventoryManagement() {
                             setActiveItem(item);
                             setShowRestockModal(true);
                           }}
-                          className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-[11px] font-black transition-all shadow-md shadow-blue-600/20 cursor-pointer active:scale-95 inline-flex items-center gap-1.5"
+                          className="px-4 py-2 bg-neutral-900 hover:bg-black text-white rounded-xl text-[11px] font-black transition-all shadow-md shadow-neutral-900/20 cursor-pointer active:scale-95 inline-flex items-center gap-1.5"
                         >
-                          <ArrowUpRight className="w-3.5 h-3.5 text-sky-200" />{" "}
+                          <ArrowUpRight className="w-3.5 h-3.5 text-neutral-300" />{" "}
                           Restock
                         </button>
                       </td>
@@ -456,7 +455,7 @@ export default function InventoryManagement() {
                     setFormData({ ...formData, itemName: e.target.value })
                   }
                   placeholder="Contoh: Beras Premium"
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-600"
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-neutral-900"
                 />
               </div>
 
@@ -470,7 +469,7 @@ export default function InventoryManagement() {
                     onChange={(e) =>
                       setFormData({ ...formData, category: e.target.value })
                     }
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-600 cursor-pointer"
+                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-neutral-900 cursor-pointer"
                   >
                     <option value="Bahan Baku">Bahan Baku</option>
                     <option value="Minuman">Minuman</option>
@@ -487,7 +486,7 @@ export default function InventoryManagement() {
                     onChange={(e) =>
                       setFormData({ ...formData, unit: e.target.value })
                     }
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-600 cursor-pointer"
+                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-neutral-900 cursor-pointer"
                   >
                     <option value="kg">Kilogram (kg)</option>
                     <option value="gram">Gram (g)</option>
@@ -512,7 +511,7 @@ export default function InventoryManagement() {
                       setFormData({ ...formData, stock: e.target.value })
                     }
                     placeholder="0"
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-600"
+                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-neutral-900"
                   />
                 </div>
                 <div>
@@ -527,7 +526,7 @@ export default function InventoryManagement() {
                       setFormData({ ...formData, minAlert: e.target.value })
                     }
                     placeholder="5"
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-600"
+                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-neutral-900"
                   />
                 </div>
               </div>
@@ -544,7 +543,7 @@ export default function InventoryManagement() {
                     setFormData({ ...formData, costPerUnit: e.target.value })
                   }
                   placeholder="15000"
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-black text-slate-900 focus:outline-none focus:border-blue-600"
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-black text-slate-900 focus:outline-none focus:border-neutral-900"
                 />
               </div>
 
@@ -558,7 +557,7 @@ export default function InventoryManagement() {
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3.5 rounded-2xl text-xs font-bold transition shadow-lg cursor-pointer shadow-blue-600/20"
+                  className="flex-1 bg-neutral-900 hover:bg-black text-white py-3.5 rounded-2xl text-xs font-bold transition shadow-lg cursor-pointer shadow-neutral-900/20"
                 >
                   Simpan Barang
                 </button>
@@ -605,7 +604,7 @@ export default function InventoryManagement() {
                     })
                   }
                   placeholder="Contoh: 50"
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-600"
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-neutral-900"
                 />
               </div>
 
@@ -624,7 +623,7 @@ export default function InventoryManagement() {
                     })
                   }
                   placeholder="Contoh: 750000"
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-black text-slate-900 focus:outline-none focus:border-blue-600"
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-black text-slate-900 focus:outline-none focus:border-neutral-900"
                 />
               </div>
 
@@ -649,7 +648,7 @@ export default function InventoryManagement() {
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3.5 rounded-2xl text-xs font-bold transition shadow-lg shadow-blue-600/20 cursor-pointer"
+                  className="flex-1 bg-neutral-900 hover:bg-black text-white py-3.5 rounded-2xl text-xs font-bold transition shadow-lg shadow-neutral-900/20 cursor-pointer"
                 >
                   Konfirmasi & Catat Pengeluaran
                 </button>

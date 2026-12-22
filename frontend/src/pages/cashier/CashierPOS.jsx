@@ -15,17 +15,11 @@ import {
   X,
   ArrowRight,
   Tag,
-  Package,
-  Flame,
   ExternalLink,
 } from "lucide-react";
 import { io } from "socket.io-client";
 import { fromString } from "qris-dynamicify";
 import QRCode from "qrcode";
-
-// URL untuk REST API (menggunakan /api di akhir)
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5001/api";
 
 // URL untuk Socket.io (HANYA domain/root server, tanpa /api)
 const SOCKET_URL = import.meta.env.VITE_API_URL
@@ -41,7 +35,7 @@ export default function CashierPOS() {
   const [cart, setCart] = useState([]);
   const [customerName, setCustomerName] = useState("");
   const [tableNumber, setTableNumber] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState("cash"); // Default cash
+  const [paymentMethod, setPaymentMethod] = useState("cash");
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -65,7 +59,7 @@ export default function CashierPOS() {
   const [qrisImageUrl, setQrisImageUrl] = useState("");
   const [generatingQris, setGeneratingQris] = useState(false);
 
-  // State Baru untuk Modal QR Waiting Page setelah Pembayaran Sukses
+  // State untuk Modal QR Waiting Page setelah Pembayaran Sukses
   const [isWaitingQrModalOpen, setIsWaitingQrModalOpen] = useState(false);
   const [successOrderData, setSuccessOrderData] = useState(null);
   const [waitingPageQrUrl, setWaitingPageQrUrl] = useState("");
@@ -88,7 +82,10 @@ export default function CashierPOS() {
   const fetchMenus = async () => {
     try {
       const res = await API.get("/menus");
-      setMenus(res.data);
+      const menuList = Array.isArray(res.data)
+        ? res.data
+        : res.data?.menus || res.data?.data || [];
+      setMenus(menuList);
     } catch (err) {
       console.error("Gagal memuat katalog menu", err);
       gooeyToast.error("Gagal memuat katalog menu.");
@@ -100,7 +97,10 @@ export default function CashierPOS() {
   const fetchCoupons = async () => {
     try {
       const res = await API.get("/coupons");
-      setCoupons(res.data || []);
+      const couponList = Array.isArray(res.data)
+        ? res.data
+        : res.data?.coupons || res.data?.data || [];
+      setCoupons(couponList);
     } catch (err) {
       console.log("Gagal memuat data kupon, menggunakan kupon kosong.");
     }
@@ -119,8 +119,9 @@ export default function CashierPOS() {
 
   // Handler saat menu diklik di katalog
   const handleMenuClick = (menu) => {
-    if (menu.bundleOptions && menu.bundleOptions.length > 0) {
-      setSelectedMenuForOptions(menu);
+    if (!menu) return;
+
+    if (Array.isArray(menu.bundleOptions) && menu.bundleOptions.length > 0) {
       const initialSelections = {};
       menu.bundleOptions.forEach((opt, idx) => {
         if (opt.choices && opt.choices.length > 0) {
@@ -128,36 +129,44 @@ export default function CashierPOS() {
         }
       });
       setSelectedOptionsState(initialSelections);
+      setSelectedMenuForOptions(menu);
     } else {
       addToCartDirectly(menu, []);
     }
   };
 
-  const addToCartDirectly = (menu, chosenOptions) => {
+  const addToCartDirectly = (menu, chosenOptions = []) => {
+    const menuId = menu._id || menu.id;
+    const basePrice = Number(menu.price || 0);
     const optionsExtraPrice = chosenOptions.reduce(
-      (acc, curr) => acc + (curr.price || 0),
+      (acc, curr) => acc + Number(curr?.price || 0),
       0,
     );
-    const finalItemPrice = menu.price + optionsExtraPrice;
+    const finalItemPrice = basePrice + optionsExtraPrice;
     const optionString = JSON.stringify(chosenOptions);
 
     setCart((prevCart) => {
       const existingIndex = prevCart.findIndex(
-        (item) => item._id === menu._id && item.optionString === optionString,
+        (item) =>
+          (item._id || item.id) === menuId &&
+          item.optionString === optionString,
       );
 
       if (existingIndex > -1) {
-        const updated = [...prevCart];
-        updated[existingIndex].quantity += 1;
-        return updated;
+        return prevCart.map((item, idx) =>
+          idx === existingIndex
+            ? { ...item, quantity: item.quantity + 1 }
+            : item,
+        );
       }
 
       return [
         ...prevCart,
         {
           ...menu,
+          _id: menuId,
           price: finalItemPrice,
-          basePrice: menu.price,
+          basePrice,
           chosenOptions,
           optionString,
           quantity: 1,
@@ -194,18 +203,21 @@ export default function CashierPOS() {
   };
 
   const calculateSubtotal = () => {
-    return cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
+    return cart.reduce(
+      (acc, item) => acc + Number(item.price || 0) * item.quantity,
+      0,
+    );
   };
 
   const calculateDiscount = (subtotal) => {
     if (!appliedCoupon) return 0;
     if (appliedCoupon.discountType === "percentage") {
-      const disc = (subtotal * appliedCoupon.discountValue) / 100;
+      const disc = (subtotal * Number(appliedCoupon.discountValue || 0)) / 100;
       return appliedCoupon.maxDiscount && disc > appliedCoupon.maxDiscount
-        ? appliedCoupon.maxDiscount
+        ? Number(appliedCoupon.maxDiscount)
         : disc;
     } else if (appliedCoupon.discountType === "fixed") {
-      return Math.min(subtotal, appliedCoupon.discountValue);
+      return Math.min(subtotal, Number(appliedCoupon.discountValue || 0));
     }
     return 0;
   };
@@ -220,7 +232,7 @@ export default function CashierPOS() {
     if (!code) return;
 
     const found = coupons.find(
-      (c) => c.code.toUpperCase() === code && c.isActive !== false,
+      (c) => c.code?.toUpperCase() === code && c.isActive !== false,
     );
     if (!found) {
       gooeyToast.error("Kode kupon tidak valid atau sudah tidak aktif.");
@@ -230,7 +242,7 @@ export default function CashierPOS() {
     const subtotal = calculateSubtotal();
     if (found.minPurchase && subtotal < found.minPurchase) {
       gooeyToast.error(
-        `Minimum belanja untuk kupon ini adalah Rp ${found.minPurchase.toLocaleString("id-ID")}`,
+        `Minimum belanja untuk kupon ini adalah Rp ${Number(found.minPurchase).toLocaleString("id-ID")}`,
       );
       return;
     }
@@ -285,13 +297,13 @@ export default function CashierPOS() {
     const totalAmount = subtotalAfterDiscount + serviceFee;
 
     const orderPayload = {
-      customerName,
+      customerName: customerName.trim(),
       tableNumber: Number(tableNumber),
       items: cart.map((item) => ({
         menu: item._id,
         menuId: item._id,
         name: item.name,
-        price: item.price,
+        price: Number(item.price || 0),
         quantity: item.quantity,
         options: item.chosenOptions || [],
       })),
@@ -325,15 +337,17 @@ export default function CashierPOS() {
       if (createdOrder) {
         handlePrintReceipt(createdOrder);
 
-        // Buat QR Code untuk Waiting Page pelanggan berdasarkan ID pesanan
-        const waitingPageUrl = `${window.location.origin}/waiting/${createdOrder._id}`;
-        const qrDataUrl = await QRCode.toDataURL(waitingPageUrl, {
-          width: 300,
-          margin: 2,
-        });
+        const orderId = createdOrder._id || createdOrder.id;
+        if (orderId) {
+          const waitingPageUrl = `${window.location.origin}/waiting/${orderId}`;
+          const qrDataUrl = await QRCode.toDataURL(waitingPageUrl, {
+            width: 300,
+            margin: 2,
+          });
+          setWaitingPageQrUrl(qrDataUrl);
+        }
 
         setSuccessOrderData(createdOrder);
-        setWaitingPageQrUrl(qrDataUrl);
         setIsWaitingQrModalOpen(true);
       }
 
@@ -357,14 +371,15 @@ export default function CashierPOS() {
     const printWindow = window.open("", "_blank", "width=300,height=600");
     if (!printWindow) return;
 
-    const subtotalVal = order.subtotal || order.totalAmount;
-    const discountVal = order.discount || 0;
-    const serviceFeeVal = order.serviceFee || 0;
+    const orderId = order._id || order.id || "POS";
+    const subtotalVal = Number(order.subtotal || order.totalAmount || 0);
+    const discountVal = Number(order.discount || 0);
+    const serviceFeeVal = Number(order.serviceFee || 0);
 
     printWindow.document.write(`
       <html>
         <head>
-          <title>Struk Nota - #${order._id ? order._id.slice(-6).toUpperCase() : "POS"}</title>
+          <title>Struk Nota - #${String(orderId).slice(-6).toUpperCase()}</title>
           <style>
             body { font-family: 'Courier New', monospace; font-size: 12px; width: 280px; margin: 0; padding: 10px; color: #000; }
             .center { text-align: center; }
@@ -388,10 +403,10 @@ export default function CashierPOS() {
           </div>
           <div class="line"></div>
           <table>
-            ${order.items
+            ${(order.items || [])
               .map((item) => {
                 const name = item.name || "Menu Item";
-                const price = item.price || 0;
+                const price = Number(item.price || 0);
                 const optText =
                   item.options && item.options.length > 0
                     ? `<br/><small style="color:#555;">(${item.options.map((o) => o.name).join(", ")})</small>`
@@ -421,7 +436,7 @@ export default function CashierPOS() {
           <table>
             <tr>
               <td><strong>TOTAL</strong></td>
-              <td class="right"><strong>Rp ${order.totalAmount.toLocaleString("id-ID")}</strong></td>
+              <td class="right"><strong>Rp ${Number(order.totalAmount || 0).toLocaleString("id-ID")}</strong></td>
             </tr>
           </table>
           <div class="line"></div>
@@ -439,7 +454,7 @@ export default function CashierPOS() {
   };
 
   const filteredMenus = menus.filter((m) =>
-    m.name.toLowerCase().includes(searchQuery.toLowerCase()),
+    (m.name || "").toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   const subtotal = calculateSubtotal();
@@ -450,7 +465,7 @@ export default function CashierPOS() {
 
   return (
     <div className="min-h-screen bg-slate-50/60 p-6 lg:p-10 space-y-8 pb-20 max-w-7xl mx-auto font-sans antialiased text-slate-900 relative">
-      {/* HEADER BANNER - Hitam elegan */}
+      {/* HEADER BANNER */}
       <div className="relative bg-gradient-to-r from-neutral-900 via-zinc-900 to-black text-white p-8 lg:p-10 rounded-[2.5rem] shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 overflow-hidden border border-neutral-800">
         <div
           className="absolute inset-0 bg-cover bg-center opacity-15 pointer-events-none"
@@ -458,7 +473,7 @@ export default function CashierPOS() {
             backgroundImage: `url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1920&q=80')`,
           }}
         />
-        <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 space-y-3">
           <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full text-[11px] font-black text-neutral-200 border border-white/15 tracking-wider">
@@ -488,7 +503,7 @@ export default function CashierPOS() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
         {/* KATALOG MENU KASIR (2 Kolom) */}
         <div className="lg:col-span-2 space-y-6">
-          <div className="flex justify-between items-center bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs">
+          <div className="flex justify-between items-center bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs gap-4">
             <h2 className="text-sm font-extrabold text-slate-900">
               Katalog Menu Tersedia ({filteredMenus.length})
             </h2>
@@ -506,7 +521,7 @@ export default function CashierPOS() {
 
           {loading ? (
             <div className="flex justify-center py-20">
-              <div className="w-8 h-8 border-4 border-slate-200 border-t-neutral-900 rounded-full animate-spin"></div>
+              <div className="w-8 h-8 border-4 border-slate-200 border-t-neutral-900 rounded-full animate-spin" />
             </div>
           ) : filteredMenus.length === 0 ? (
             <div className="bg-white border border-slate-200 rounded-3xl p-12 text-center text-xs text-slate-500">
@@ -514,11 +529,12 @@ export default function CashierPOS() {
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {filteredMenus.map((menu) => (
-                <div
-                  key={menu._id}
+              {filteredMenus.map((menu, index) => (
+                <button
+                  type="button"
+                  key={menu._id || menu.id || index}
                   onClick={() => handleMenuClick(menu)}
-                  className="bg-white border border-slate-200/80 p-4 rounded-3xl shadow-2xs hover:shadow-md transition cursor-pointer flex gap-4 items-center group relative overflow-hidden"
+                  className="w-full text-left bg-white border border-slate-200/80 p-4 rounded-3xl shadow-2xs hover:shadow-md transition cursor-pointer flex gap-4 items-center group relative overflow-hidden"
                 >
                   <img
                     src={
@@ -545,25 +561,28 @@ export default function CashierPOS() {
 
                     <div className="flex items-center gap-2 mt-1">
                       <span className="text-xs font-mono font-black text-emerald-600">
-                        Rp {menu.price.toLocaleString("id-ID")}
+                        Rp {Number(menu.price || 0).toLocaleString("id-ID")}
                       </span>
-                      {menu.originalPrice > menu.price && (
+                      {Number(menu.originalPrice || 0) >
+                        Number(menu.price || 0) && (
                         <span className="text-[10px] font-mono text-slate-400 line-through">
-                          Rp {menu.originalPrice.toLocaleString("id-ID")}
+                          Rp{" "}
+                          {Number(menu.originalPrice).toLocaleString("id-ID")}
                         </span>
                       )}
                     </div>
 
-                    {menu.bundleOptions && menu.bundleOptions.length > 0 && (
-                      <span className="inline-block mt-1 text-[9px] font-bold bg-amber-50 text-amber-700 px-2 py-0.5 rounded-md border border-amber-200">
-                        Ada Varian/Add-On
-                      </span>
-                    )}
+                    {Array.isArray(menu.bundleOptions) &&
+                      menu.bundleOptions.length > 0 && (
+                        <span className="inline-block mt-1 text-[9px] font-bold bg-amber-50 text-amber-700 px-2 py-0.5 rounded-md border border-amber-200">
+                          Ada Varian/Add-On
+                        </span>
+                      )}
                   </div>
                   <div className="w-9 h-9 rounded-2xl bg-neutral-900 text-white flex items-center justify-center shrink-0 group-hover:bg-black transition">
                     <Plus className="w-4 h-4" />
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           )}
@@ -662,7 +681,7 @@ export default function CashierPOS() {
               ) : (
                 cart.map((item, idx) => (
                   <div
-                    key={idx}
+                    key={`${item._id}-${item.optionString || idx}`}
                     className="bg-slate-50 border border-slate-200/60 p-3 rounded-2xl flex justify-between items-center gap-2"
                   >
                     <div className="flex-1 min-w-0">
@@ -676,7 +695,9 @@ export default function CashierPOS() {
                       )}
                       <p className="text-[11px] text-emerald-600 font-semibold">
                         Rp{" "}
-                        {(item.price * item.quantity).toLocaleString("id-ID")}
+                        {(
+                          Number(item.price || 0) * item.quantity
+                        ).toLocaleString("id-ID")}
                       </p>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
@@ -729,7 +750,7 @@ export default function CashierPOS() {
                       <p className="text-[10px] text-amber-700">
                         {appliedCoupon.discountType === "percentage"
                           ? `Diskon ${appliedCoupon.discountValue}%`
-                          : `Potongan Rp ${appliedCoupon.discountValue.toLocaleString("id-ID")}`}
+                          : `Potongan Rp ${Number(appliedCoupon.discountValue || 0).toLocaleString("id-ID")}`}
                       </p>
                     </div>
                   </div>
@@ -792,18 +813,192 @@ export default function CashierPOS() {
             <button
               type="submit"
               disabled={submitting || cart.length === 0}
-              className="w-full bg-neutral-900 hover:bg-black disabled:bg-neutral-300 text-white py-3.5 rounded-2xl text-xs font-bold transition shadow-md flex items-center justify-center gap-2 cursor-pointer mt-2"
+              className="w-full bg-neutral-900 hover:bg-black disabled:bg-neutral-300 text-white py-3.5 rounded-2xl text-xs font-extrabold transition flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed shadow-lg"
             >
-              <CheckCircle2 className="w-4 h-4" />
-              <span>
-                {submitting ? "Memproses..." : "Proses Pesanan & Cetak Nota"}
-              </span>
+              {submitting ? (
+                <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              ) : (
+                <>
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>
+                    {paymentMethod === "qris"
+                      ? "Buat QRIS & Proses"
+                      : "Proses Pesanan Sekarang"}
+                  </span>
+                </>
+              )}
             </button>
           </form>
         </div>
       </div>
 
-      {/* Sisa kode (Modal Varian, Modal QRIS Dinamis, dan Modal QR Waiting Page) terpotong pada pesan Anda */}
+      {/* MODAL VARIAN / ADD-ON */}
+      {selectedMenuForOptions && (
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl">
+            <div className="flex justify-between items-start gap-3">
+              <div>
+                <h3 className="text-base font-extrabold text-slate-900">
+                  Pilih Varian / Add-On
+                </h3>
+                <p className="text-xs text-slate-500">
+                  {selectedMenuForOptions.name}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedMenuForOptions(null)}
+                className="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="space-y-4 max-h-72 overflow-y-auto pr-1">
+              {selectedMenuForOptions.bundleOptions.map((opt, idx) => (
+                <div key={idx} className="space-y-2">
+                  <p className="text-xs font-bold text-slate-800">
+                    {opt.title || opt.name || `Pilihan ${idx + 1}`}
+                  </p>
+                  <div className="grid grid-cols-1 gap-2">
+                    {(opt.choices || []).map((choice, cIdx) => {
+                      const isSelected =
+                        selectedOptionsState[idx]?.name === choice.name;
+                      return (
+                        <button
+                          key={cIdx}
+                          type="button"
+                          onClick={() =>
+                            setSelectedOptionsState((prev) => ({
+                              ...prev,
+                              [idx]: choice,
+                            }))
+                          }
+                          className={`p-3 rounded-2xl border text-xs font-semibold flex justify-between items-center cursor-pointer transition ${
+                            isSelected
+                              ? "border-neutral-900 bg-neutral-900 text-white"
+                              : "border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100"
+                          }`}
+                        >
+                          <span>{choice.name}</span>
+                          <span>
+                            {Number(choice.price || 0) > 0
+                              ? `+Rp ${Number(choice.price).toLocaleString("id-ID")}`
+                              : "Gratis"}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={handleConfirmWithOptions}
+              className="w-full bg-neutral-900 hover:bg-black text-white py-3 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Tambahkan ke Keranjang</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL QRIS DINAMIS */}
+      {isQrisModalOpen && pendingOrderData && (
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-sm w-full p-6 space-y-5 text-center shadow-2xl">
+            <div className="flex justify-between items-center">
+              <h3 className="text-base font-extrabold text-slate-900">
+                Scan QRIS Dinamis
+              </h3>
+              <button
+                type="button"
+                onClick={() => setIsQrisModalOpen(false)}
+                className="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <p className="text-xs text-slate-500">
+              Total Tagihan:{" "}
+              <strong className="text-emerald-600 text-sm">
+                Rp {pendingOrderData.totalAmount.toLocaleString("id-ID")}
+              </strong>
+            </p>
+
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center justify-center min-h-[220px]">
+              {generatingQris ? (
+                <div className="w-8 h-8 border-4 border-slate-200 border-t-neutral-900 rounded-full animate-spin" />
+              ) : qrisImageUrl ? (
+                <img
+                  src={qrisImageUrl}
+                  alt="QRIS Dinamis"
+                  className="w-52 h-52 object-contain"
+                />
+              ) : (
+                <p className="text-xs text-red-500">
+                  Gagal menampilkan QRIS. Periksa string QRIS statis.
+                </p>
+              )}
+            </div>
+
+            <button
+              type="button"
+              disabled={submitting}
+              onClick={() => executeOrderCreation(pendingOrderData)}
+              className="w-full bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 text-white py-3 rounded-2xl text-xs font-extrabold cursor-pointer"
+            >
+              {submitting ? "Memproses..." : "Konfirmasi Sudah Dibayar"}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL QR WAITING PAGE */}
+      {isWaitingQrModalOpen && successOrderData && (
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 text-center shadow-2xl">
+            <div className="flex justify-between items-center">
+              <h3 className="text-base font-extrabold text-slate-900">
+                Pesanan Berhasil!
+              </h3>
+              <button
+                type="button"
+                onClick={() => setIsWaitingQrModalOpen(false)}
+                className="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <p className="text-xs text-slate-500">
+              Scan QR di bawah untuk memantau status pesanan meja{" "}
+              <strong>{successOrderData.tableNumber}</strong>.
+            </p>
+            {waitingPageQrUrl && (
+              <img
+                src={waitingPageQrUrl}
+                alt="QR Waiting Page"
+                className="w-48 h-48 mx-auto rounded-2xl border border-slate-200 p-2"
+              />
+            )}
+            {(successOrderData._id || successOrderData.id) && (
+              <a
+                href={`/waiting/${successOrderData._id || successOrderData.id}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-neutral-900 hover:underline"
+              >
+                <span>Buka Halaman Waiting</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

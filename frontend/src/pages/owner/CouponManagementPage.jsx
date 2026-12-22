@@ -96,22 +96,22 @@ export default function CouponManagementPage() {
   };
 
   return (
-    <div className="min-h-screen bg-sky-50/40 text-slate-900 pb-20">
-      {/* HERO BANNER - Disesuaikan persis dengan gaya visual biru terang */}
-      <div className="relative bg-gradient-to-r from-blue-700 to-blue-900 rounded-[2.5rem] p-8 lg:p-10 text-white shadow-xl overflow-hidden border border-blue-600/40 mb-8 mx-6 lg:mx-10 mt-6">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-sky-400/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div className="min-h-screen bg-slate-50/60 text-slate-900 pb-20">
+      {/* HERO BANNER - Tema hitam elegan */}
+      <div className="relative bg-gradient-to-r from-neutral-900 via-zinc-900 to-black rounded-[2.5rem] p-8 lg:p-10 text-white shadow-xl overflow-hidden border border-neutral-800 mb-8 mx-6 lg:mx-10 mt-6">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-neutral-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 px-3.5 py-1.5 rounded-full text-[11px] font-black text-sky-100 tracking-wider shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 animate-pulse text-sky-200" />
+            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-full text-[11px] font-black text-neutral-200 tracking-wider shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 animate-pulse text-neutral-300" />
               <span>SWIFT ORDERING ENTERPRISE PROMO</span>
             </div>
             <h1 className="text-3xl lg:text-4xl font-black tracking-tight text-white">
               Kelola Kupon Diskon & Fee Layanan
             </h1>
-            <p className="text-xs lg:text-sm text-sky-100 font-medium max-w-2xl leading-relaxed">
+            <p className="text-xs lg:text-sm text-neutral-300 font-medium max-w-2xl leading-relaxed">
               Terbitkan kode promo diskon aktif serta atur persentase biaya
               layanan (service fee) restoran Anda.
             </p>
@@ -122,7 +122,7 @@ export default function CouponManagementPage() {
       <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-8">
         {loading ? (
           <div className="flex flex-col items-center justify-center py-24 space-y-3">
-            <div className="w-8 h-8 border-4 border-slate-200 border-t-blue-600 rounded-full animate-spin"></div>
+            <div className="w-8 h-8 border-4 border-slate-200 border-t-neutral-900 rounded-full animate-spin"></div>
             <p className="text-xs text-slate-500 font-medium">
               Memuat data sistem...
             </p>
@@ -133,8 +133,8 @@ export default function CouponManagementPage() {
             <div className="bg-white border border-slate-200/80 rounded-3xl p-8 shadow-xs space-y-6">
               <div className="flex items-center justify-between pb-4 border-b border-slate-100">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-black shadow-md shadow-blue-600/20">
-                    <Settings className="w-4 h-4 text-sky-200" />
+                  <div className="w-9 h-9 rounded-2xl bg-neutral-900 text-white flex items-center justify-center font-black shadow-md shadow-neutral-900/20">
+                    <Settings className="w-4 h-4 text-neutral-200" />
                   </div>
                   <div>
                     <h3 className="text-base font-extrabold text-slate-900 tracking-tight">
@@ -158,7 +158,7 @@ export default function CouponManagementPage() {
                   </label>
                   <div className="relative">
                     <span className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-slate-400">
-                      <Percent className="w-4 h-4 text-blue-600" />
+                      <Percent className="w-4 h-4 text-neutral-900" />
                     </span>
                     <input
                       type="number"
@@ -168,7 +168,7 @@ export default function CouponManagementPage() {
                       value={serviceFeePercentage}
                       onChange={(e) => setServiceFeePercentage(e.target.value)}
                       required
-                      className="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-11 pr-4 py-3 font-mono font-bold text-slate-900 focus:outline-none focus:border-blue-600 transition"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-2xl pl-11 pr-4 py-3 font-mono font-bold text-slate-900 focus:outline-none focus:border-neutral-900 transition"
                       placeholder="5"
                     />
                   </div>
@@ -177,9 +177,9 @@ export default function CouponManagementPage() {
                 <button
                   type="submit"
                   disabled={savingServiceFee}
-                  className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 text-white px-6 py-3.5 rounded-2xl font-bold transition cursor-pointer shadow-lg shadow-blue-600/20 flex items-center justify-center gap-2 shrink-0"
+                  className="w-full sm:w-auto bg-neutral-900 hover:bg-black disabled:bg-slate-300 text-white px-6 py-3.5 rounded-2xl font-bold transition cursor-pointer shadow-lg shadow-neutral-900/20 flex items-center justify-center gap-2 shrink-0"
                 >
-                  <Save className="w-4 h-4 text-sky-200" />
+                  <Save className="w-4 h-4 text-neutral-300" />
                   <span>
                     {savingServiceFee ? "Menyimpan..." : "Simpan Fee Layanan"}
                   </span>
@@ -216,7 +216,7 @@ export default function CouponManagementPage() {
                         setNewCouponCode(e.target.value.toUpperCase())
                       }
                       required
-                      className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 font-bold uppercase text-slate-900 focus:outline-none focus:border-blue-600 transition"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 font-bold uppercase text-slate-900 focus:outline-none focus:border-neutral-900 transition"
                     />
                   </div>
 
@@ -227,7 +227,7 @@ export default function CouponManagementPage() {
                     <select
                       value={discountType}
                       onChange={(e) => setDiscountType(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 font-semibold text-slate-900 focus:outline-none focus:border-blue-600 transition cursor-pointer"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 font-semibold text-slate-900 focus:outline-none focus:border-neutral-900 transition cursor-pointer"
                     >
                       <option value="percentage">Persentase (%)</option>
                       <option value="fixed">Nominal Tetap (Rp)</option>
@@ -248,7 +248,7 @@ export default function CouponManagementPage() {
                       value={discountValue}
                       onChange={(e) => setDiscountValue(e.target.value)}
                       required
-                      className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 font-semibold text-slate-900 focus:outline-none focus:border-blue-600 transition"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 font-semibold text-slate-900 focus:outline-none focus:border-neutral-900 transition"
                     />
                   </div>
 
@@ -261,7 +261,7 @@ export default function CouponManagementPage() {
                       placeholder="Contoh: 50000"
                       value={minPurchase}
                       onChange={(e) => setMinPurchase(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 font-semibold text-slate-900 focus:outline-none focus:border-blue-600 transition"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 font-semibold text-slate-900 focus:outline-none focus:border-neutral-900 transition"
                     />
                   </div>
 
@@ -274,13 +274,13 @@ export default function CouponManagementPage() {
                       value={expiredAt}
                       onChange={(e) => setExpiredAt(e.target.value)}
                       required
-                      className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 font-semibold text-slate-900 focus:outline-none focus:border-blue-600 transition cursor-pointer"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 font-semibold text-slate-900 focus:outline-none focus:border-neutral-900 transition cursor-pointer"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3.5 rounded-2xl font-bold transition cursor-pointer shadow-lg shadow-blue-600/20 mt-2"
+                    className="w-full bg-neutral-900 hover:bg-black text-white py-3.5 rounded-2xl font-bold transition cursor-pointer shadow-lg shadow-neutral-900/20 mt-2"
                   >
                     Simpan & Terbitkan Kupon 🚀
                   </button>
@@ -299,7 +299,7 @@ export default function CouponManagementPage() {
                       saat checkout.
                     </p>
                   </div>
-                  <span className="px-3 py-1 bg-blue-50 text-blue-700 border border-blue-200 rounded-full font-mono font-bold text-xs">
+                  <span className="px-3 py-1 bg-neutral-100 text-neutral-800 border border-neutral-200 rounded-full font-mono font-bold text-xs">
                     {coupons.length} Aktif
                   </span>
                 </div>
@@ -324,7 +324,7 @@ export default function CouponManagementPage() {
                       >
                         <div className="space-y-2">
                           <div className="flex justify-between items-start">
-                            <span className="bg-blue-600 text-white px-3 py-1.5 rounded-xl font-mono font-black text-xs tracking-wider shadow-2xs">
+                            <span className="bg-neutral-900 text-white px-3 py-1.5 rounded-xl font-mono font-black text-xs tracking-wider shadow-2xs">
                               {coupon.code}
                             </span>
                             <span className="text-emerald-600 font-black text-xs bg-emerald-50 px-2.5 py-1 rounded-xl border border-emerald-200">

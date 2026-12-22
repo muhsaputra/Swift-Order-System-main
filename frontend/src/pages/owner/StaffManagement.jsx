@@ -61,7 +61,7 @@ export default function StaffManagement() {
     bonus: "",
     deduction: "",
     overtimeHours: 0,
-    overtimePayRate: 25000, // Tarif lembur per jam default
+    overtimePayRate: 25000,
   });
 
   // Modal State Riwayat Slip Gaji Staff
@@ -79,7 +79,7 @@ export default function StaffManagement() {
     setLoading(true);
     try {
       const response = await API.get("/auth/users");
-      setStaffList(response.data || []);
+      setStaffList(Array.isArray(response.data) ? response.data : []);
     } catch (err) {
       console.error("Gagal mengambil data staff:", err);
       gooeyToast.error("Gagal memuat daftar staff restoran.");
@@ -294,7 +294,7 @@ export default function StaffManagement() {
       ]);
     });
 
-    let csvContent =
+    const csvContent =
       "data:text/csv;charset=utf-8," + rows.map((e) => e.join(",")).join("\n");
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
@@ -326,23 +326,31 @@ export default function StaffManagement() {
     (s) => s.attendance?.[s.attendance.length - 1]?.status === "Hadir",
   ).length;
 
+  const estimatedPayrollTotal = activeStaff
+    ? (Number(activeStaff.baseSalary) || 0) +
+      (Number(payrollData.bonus) || 0) +
+      (Number(payrollData.overtimeHours) || 0) *
+        (Number(payrollData.overtimePayRate) || 0) -
+      (Number(payrollData.deduction) || 0)
+    : 0;
+
   return (
-    <div className="p-6 lg:p-10 space-y-8 max-w-7xl mx-auto font-sans antialiased text-slate-900 bg-sky-50/40 min-h-screen">
-      {/* HERO BANNER HIGH-LEVEL - Nuansa Biru Terang */}
-      <div className="relative bg-gradient-to-r from-blue-700 to-blue-900 rounded-[2.5rem] p-8 lg:p-10 text-white shadow-xl overflow-hidden border border-blue-600/40">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-sky-400/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div className="p-6 lg:p-10 space-y-8 max-w-7xl mx-auto font-sans antialiased text-slate-900 bg-slate-50/60 min-h-screen">
+      {/* HERO BANNER - Tema Hitam Elegan */}
+      <div className="relative bg-gradient-to-r from-neutral-900 via-zinc-900 to-black rounded-[2.5rem] p-8 lg:p-10 text-white shadow-xl overflow-hidden border border-neutral-800">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-neutral-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 px-3.5 py-1.5 rounded-full text-[11px] font-black text-sky-100 tracking-wider shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 animate-pulse text-sky-200" />
+            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-full text-[11px] font-black text-neutral-200 tracking-wider shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 animate-pulse text-neutral-300" />
               <span>SWIFT ORDERING ENTERPRISE CORE</span>
             </div>
             <h1 className="text-3xl lg:text-4xl font-black tracking-tight text-white">
               Manajemen Tim & Penggajian
             </h1>
-            <p className="text-xs lg:text-sm text-sky-100 font-medium max-w-2xl leading-relaxed">
+            <p className="text-xs lg:text-sm text-neutral-300 font-medium max-w-2xl leading-relaxed">
               Pusat kendali operasional SDM restoran. Kelola hak akses akun,
               kustomisasi posisi kerja, penjadwalan shift, pencatatan absensi,
               hingga audit rekapitulasi gaji bulanan.
@@ -351,21 +359,21 @@ export default function StaffManagement() {
 
           <button
             onClick={handleOpenAddModal}
-            className="flex items-center justify-center gap-2.5 px-6 py-4 bg-white hover:bg-sky-50 text-blue-900 rounded-2xl text-xs font-black shadow-xl transition-all duration-300 hover:scale-[1.02] active:scale-95 cursor-pointer shrink-0"
+            className="flex items-center justify-center gap-2.5 px-6 py-4 bg-white hover:bg-neutral-100 text-neutral-900 rounded-2xl text-xs font-black shadow-xl transition-all duration-300 hover:scale-[1.02] active:scale-95 cursor-pointer shrink-0"
           >
-            <UserPlus className="w-4 h-4 text-blue-600" />
+            <UserPlus className="w-4 h-4 text-neutral-900" />
             <span>Tambah Staff Baru</span>
           </button>
         </div>
 
         {/* STATISTIK OVERVIEW CARDS */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 pt-6 border-t border-white/15">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 pt-6 border-t border-white/10">
           <div className="flex items-center gap-4 bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15 shadow-inner">
-            <div className="w-12 h-12 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-sky-200">
+            <div className="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-neutral-200">
               <Users className="w-6 h-6" />
             </div>
             <div>
-              <p className="text-[10px] font-black uppercase tracking-wider text-sky-200">
+              <p className="text-[10px] font-black uppercase tracking-wider text-neutral-300">
                 Total Pegawai Aktif
               </p>
               <p className="text-xl font-black text-white">
@@ -379,7 +387,7 @@ export default function StaffManagement() {
               <DollarSign className="w-6 h-6" />
             </div>
             <div>
-              <p className="text-[10px] font-black uppercase tracking-wider text-sky-200">
+              <p className="text-[10px] font-black uppercase tracking-wider text-neutral-300">
                 Estimasi Gaji Pokok/Bulan
               </p>
               <p className="text-lg font-black text-white">
@@ -389,11 +397,11 @@ export default function StaffManagement() {
           </div>
 
           <div className="flex items-center gap-4 bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15 shadow-inner">
-            <div className="w-12 h-12 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-sky-200">
+            <div className="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-neutral-200">
               <CheckCircle2 className="w-6 h-6" />
             </div>
             <div>
-              <p className="text-[10px] font-black uppercase tracking-wider text-sky-200">
+              <p className="text-[10px] font-black uppercase tracking-wider text-neutral-300">
                 Hadir Hari Ini
               </p>
               <p className="text-xl font-black text-white">
@@ -412,7 +420,7 @@ export default function StaffManagement() {
               onClick={() => setSelectedTab("direktori")}
               className={`px-4 py-3 rounded-xl text-xs font-black transition-all duration-200 cursor-pointer whitespace-nowrap ${
                 selectedTab === "direktori"
-                  ? "bg-blue-600 text-white shadow-md shadow-blue-600/20"
+                  ? "bg-neutral-900 text-white shadow-md shadow-neutral-900/20"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
@@ -422,7 +430,7 @@ export default function StaffManagement() {
               onClick={() => setSelectedTab("absensi")}
               className={`px-4 py-3 rounded-xl text-xs font-black transition-all duration-200 cursor-pointer whitespace-nowrap ${
                 selectedTab === "absensi"
-                  ? "bg-blue-600 text-white shadow-md shadow-blue-600/20"
+                  ? "bg-neutral-900 text-white shadow-md shadow-neutral-900/20"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
@@ -432,7 +440,7 @@ export default function StaffManagement() {
               onClick={() => setSelectedTab("shift")}
               className={`px-4 py-3 rounded-xl text-xs font-black transition-all duration-200 cursor-pointer whitespace-nowrap ${
                 selectedTab === "shift"
-                  ? "bg-blue-600 text-white shadow-md shadow-blue-600/20"
+                  ? "bg-neutral-900 text-white shadow-md shadow-neutral-900/20"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
@@ -442,7 +450,7 @@ export default function StaffManagement() {
               onClick={() => setSelectedTab("gaji")}
               className={`px-4 py-3 rounded-xl text-xs font-black transition-all duration-200 cursor-pointer whitespace-nowrap ${
                 selectedTab === "gaji"
-                  ? "bg-blue-600 text-white shadow-md shadow-blue-600/20"
+                  ? "bg-neutral-900 text-white shadow-md shadow-neutral-900/20"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
@@ -457,7 +465,7 @@ export default function StaffManagement() {
               placeholder="Cari nama, posisi, atau role..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white transition-all shadow-inner"
+              className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-neutral-900 focus:bg-white transition-all shadow-inner"
             />
           </div>
         </div>
@@ -492,7 +500,7 @@ export default function StaffManagement() {
                       className="hover:bg-slate-50/80 transition-colors group"
                     >
                       <td className="py-4 px-4 flex items-center gap-3.5">
-                        <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-700 to-blue-900 text-sky-100 font-black overflow-hidden flex items-center justify-center shrink-0 border border-slate-200 shadow-sm group-hover:scale-105 transition-transform">
+                        <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-neutral-800 to-black text-neutral-100 font-black overflow-hidden flex items-center justify-center shrink-0 border border-slate-200 shadow-sm group-hover:scale-105 transition-transform">
                           {staff.photo ? (
                             <img
                               src={staff.photo}
@@ -516,7 +524,7 @@ export default function StaffManagement() {
                       </td>
                       <td className="py-4 px-4 space-y-1.5">
                         <div className="font-bold text-slate-700 text-xs inline-flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-lg">
-                          <Award className="w-3.5 h-3.5 text-blue-600" />
+                          <Award className="w-3.5 h-3.5 text-neutral-900" />
                           {staff.position || "Kasir"}
                         </div>
                         <div>
@@ -525,7 +533,7 @@ export default function StaffManagement() {
                               staff.role === "owner"
                                 ? "bg-amber-100 text-amber-800 border border-amber-200"
                                 : staff.role === "kitchen"
-                                  ? "bg-blue-100 text-blue-800 border border-blue-200"
+                                  ? "bg-neutral-200 text-neutral-900 border border-neutral-300"
                                   : "bg-emerald-100 text-emerald-800 border border-emerald-200"
                             }`}
                           >
@@ -535,8 +543,8 @@ export default function StaffManagement() {
                         </div>
                       </td>
                       <td className="py-4 px-4">
-                        <span className="inline-flex items-center gap-1.5 bg-blue-50 text-blue-700 px-3 py-1.5 rounded-xl border border-blue-100 font-bold text-[11px]">
-                          <Clock className="w-3.5 h-3.5 text-blue-500" />
+                        <span className="inline-flex items-center gap-1.5 bg-neutral-100 text-neutral-800 px-3 py-1.5 rounded-xl border border-neutral-200 font-bold text-[11px]">
+                          <Clock className="w-3.5 h-3.5 text-neutral-600" />
                           {staff.shift || "Pagi (08:00 - 16:00)"}
                         </span>
                       </td>
@@ -550,7 +558,7 @@ export default function StaffManagement() {
                               setHistoryStaff(staff);
                               setShowHistoryModal(true);
                             }}
-                            className="p-2.5 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-xl transition-all shadow-2xs cursor-pointer"
+                            className="p-2.5 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 rounded-xl transition-all shadow-2xs cursor-pointer"
                             title="Lihat Riwayat & Slip Gaji"
                           >
                             <FileText className="w-4 h-4" />
@@ -647,7 +655,7 @@ export default function StaffManagement() {
                                 : lastAtt?.status === "Izin"
                                   ? "bg-amber-100 text-amber-800 border border-amber-200"
                                   : lastAtt?.status === "Sakit"
-                                    ? "bg-blue-100 text-blue-800 border border-blue-200"
+                                    ? "bg-neutral-200 text-neutral-800 border border-neutral-300"
                                     : "bg-slate-100 text-slate-600 border border-slate-200"
                             }`}
                           >
@@ -677,7 +685,7 @@ export default function StaffManagement() {
                               onClick={() =>
                                 handleAttendance(staff._id, "Sakit")
                               }
-                              className="px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-[10px] font-black transition-all shadow-xs cursor-pointer active:scale-95"
+                              className="px-3 py-2 bg-neutral-900 hover:bg-black text-white rounded-xl text-[10px] font-black transition-all shadow-xs cursor-pointer active:scale-95"
                             >
                               Sakit
                             </button>
@@ -689,7 +697,7 @@ export default function StaffManagement() {
                               setAttendanceStaff(staff);
                               setShowAttendanceModal(true);
                             }}
-                            className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-xl text-[11px] font-black transition shadow-xs cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-neutral-100 hover:bg-neutral-200 text-neutral-900 rounded-xl text-[11px] font-black transition shadow-xs cursor-pointer"
                           >
                             <Eye className="w-3.5 h-3.5" /> Lihat Bulan Ini
                           </button>
@@ -728,10 +736,10 @@ export default function StaffManagement() {
 
               <div className="bg-slate-50 border border-slate-200/80 p-5 rounded-3xl space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-black bg-blue-100 text-blue-800 px-3 py-1 rounded-full">
+                  <span className="text-xs font-black bg-neutral-200 text-neutral-900 px-3 py-1 rounded-full">
                     Shift Siang
                   </span>
-                  <Clock className="w-4 h-4 text-blue-600" />
+                  <Clock className="w-4 h-4 text-neutral-800" />
                 </div>
                 <h4 className="text-sm font-extrabold text-slate-900">
                   14:00 - 22:00 WIB
@@ -763,10 +771,8 @@ export default function StaffManagement() {
                   <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-black text-slate-500 uppercase tracking-wider">
                     <th className="py-4 px-4">Pegawai</th>
                     <th className="py-4 px-4">Posisi</th>
-                    <th className="py-4 px-4">Shift Terkini</th>
-                    <th className="py-4 px-4 text-center">
-                      Aksi Cepat Atur Shift
-                    </th>
+                    <th className="py-4 px-4">Jadwal Shift Saat Ini</th>
+                    <th className="py-4 px-4 text-center">Ubah Jadwal</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-xs font-semibold text-slate-800">
@@ -775,41 +781,24 @@ export default function StaffManagement() {
                       key={staff._id}
                       className="hover:bg-slate-50/80 transition-colors"
                     >
-                      <td className="py-4 px-4 flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-xl bg-slate-100 border overflow-hidden flex items-center justify-center font-bold">
-                          {staff.photo ? (
-                            <img
-                              src={staff.photo}
-                              alt={staff.name}
-                              className="w-full h-full object-cover"
-                            />
-                          ) : (
-                            staff.name?.charAt(0)
-                          )}
-                        </div>
-                        <div>
-                          <p className="font-bold text-slate-900">
-                            {staff.name}
-                          </p>
-                          <p className="text-[10px] text-slate-400">
-                            @{staff.username}
-                          </p>
-                        </div>
+                      <td className="py-4 px-4 font-extrabold text-slate-900">
+                        {staff.name}
                       </td>
                       <td className="py-4 px-4 text-slate-600">
                         {staff.position || "Kasir"}
                       </td>
                       <td className="py-4 px-4">
-                        <span className="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg">
+                        <span className="inline-flex items-center gap-1.5 bg-neutral-100 text-neutral-800 px-3 py-1.5 rounded-xl border border-neutral-200 font-bold text-[11px]">
+                          <Clock className="w-3.5 h-3.5 text-neutral-600" />
                           {staff.shift || "Pagi (08:00 - 16:00)"}
                         </span>
                       </td>
                       <td className="py-4 px-4 text-center">
                         <button
                           onClick={() => handleOpenEditModal(staff)}
-                          className="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-[10px] font-black transition cursor-pointer shadow-sm shadow-blue-600/20"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-neutral-900 hover:bg-black text-white rounded-xl text-[11px] font-bold transition cursor-pointer"
                         >
-                          Ubah Shift
+                          <Edit3 className="w-3.5 h-3.5" /> Atur Shift
                         </button>
                       </td>
                     </tr>
@@ -824,80 +813,60 @@ export default function StaffManagement() {
         {selectedTab === "gaji" && (
           <div className="space-y-4">
             <p className="text-xs text-slate-500 font-medium">
-              Proses slip gaji bulanan, perhitungan bonus lembur otomatis, dan
-              potongan kasbon pegawai secara akurat.
+              Proses pembayaran gaji bulanan, bonus, lembur, dan potongan untuk
+              setiap staf.
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-black text-slate-500 uppercase tracking-wider">
                     <th className="py-4 px-4">Pegawai</th>
+                    <th className="py-4 px-4">Posisi</th>
                     <th className="py-4 px-4">Gaji Pokok</th>
-                    <th className="py-4 px-4">Riwayat Penggajian Terakhir</th>
-                    <th className="py-4 px-4 text-center">
-                      Proses Gaji & Lembur
-                    </th>
+                    <th className="py-4 px-4">Riwayat Slip</th>
+                    <th className="py-4 px-4 text-center">Aksi Penggajian</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-xs font-semibold text-slate-800">
-                  {filteredStaff.map((staff) => {
-                    const lastPayroll =
-                      staff.payrollHistory?.[staff.payrollHistory.length - 1];
-                    return (
-                      <tr
-                        key={staff._id}
-                        className="hover:bg-slate-50/80 transition-colors"
-                      >
-                        <td className="py-4 px-4 flex items-center gap-3.5">
-                          <div className="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center shrink-0">
-                            {staff.photo ? (
-                              <img
-                                src={staff.photo}
-                                alt={staff.name}
-                                className="w-full h-full object-cover"
-                              />
-                            ) : (
-                              <User className="w-4 h-4 text-slate-400" />
-                            )}
-                          </div>
-                          <div>
-                            <span className="font-extrabold text-slate-900 text-sm">
-                              {staff.name}
-                            </span>
-                            <p className="text-[10px] text-slate-400 font-mono">
-                              @{staff.username}
-                            </p>
-                          </div>
-                        </td>
-                        <td className="py-4 px-4 font-black text-emerald-600 text-sm">
-                          {formatRupiah(staff.baseSalary)}
-                        </td>
-                        <td className="py-4 px-4 text-slate-500 font-medium">
-                          {lastPayroll ? (
-                            <span className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-3 py-1 rounded-xl border border-emerald-200/60 font-bold">
-                              {lastPayroll.month}:{" "}
-                              {formatRupiah(lastPayroll.totalPaid)}
-                            </span>
-                          ) : (
-                            <span className="text-slate-400 italic">
-                              Belum ada riwayat gaji
-                            </span>
-                          )}
-                        </td>
-                        <td className="py-4 px-4 text-center">
-                          <button
-                            onClick={() => {
-                              setActiveStaff(staff);
-                              setShowPayrollModal(true);
-                            }}
-                            className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-[11px] font-black transition-all shadow-md shadow-blue-600/20 cursor-pointer active:scale-95"
-                          >
-                            Bayar Gaji
-                          </button>
-                        </td>
-                      </tr>
-                    );
-                  })}
+                  {filteredStaff.map((staff) => (
+                    <tr
+                      key={staff._id}
+                      className="hover:bg-slate-50/80 transition-colors"
+                    >
+                      <td className="py-4 px-4 font-extrabold text-slate-900">
+                        {staff.name}
+                      </td>
+                      <td className="py-4 px-4 text-slate-600">
+                        {staff.position || "Kasir"}
+                      </td>
+                      <td className="py-4 px-4 font-black text-emerald-600">
+                        {formatRupiah(staff.baseSalary)}
+                      </td>
+                      <td className="py-4 px-4">
+                        <button
+                          onClick={() => {
+                            setHistoryStaff(staff);
+                            setShowHistoryModal(true);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 rounded-xl text-[11px] font-bold transition cursor-pointer"
+                        >
+                          <FileText className="w-3.5 h-3.5" />{" "}
+                          {(staff.payrollHistory || []).length} Slip
+                        </button>
+                      </td>
+                      <td className="py-4 px-4 text-center">
+                        <button
+                          onClick={() => {
+                            setActiveStaff(staff);
+                            setShowPayrollModal(true);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-neutral-900 hover:bg-black text-white rounded-xl text-[11px] font-black transition cursor-pointer shadow-xs"
+                        >
+                          <DollarSign className="w-3.5 h-3.5" /> Proses Gaji
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
@@ -905,33 +874,27 @@ export default function StaffManagement() {
         )}
       </div>
 
-      {/* MODAL TAMBAH / EDIT STAFF DENGAN UPLOAD FOTO */}
+      {/* MODAL TAMBAH / EDIT STAFF */}
       {showModal && (
-        <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-white border border-slate-200 rounded-[2.5rem] p-6 lg:p-8 w-full max-w-lg space-y-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-              <div>
-                <h3 className="text-lg font-black text-slate-900">
-                  {isEditing ? "Edit Data & Akun Staff" : "Tambah Staff Baru"}
-                </h3>
-                <p className="text-xs text-slate-500 font-medium">
-                  {isEditing
-                    ? "Perbarui informasi profil atau reset sandi akun."
-                    : "Daftarkan akun login serta profil lengkap pegawai."}
-                </p>
-              </div>
+        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-5">
+            <div className="flex justify-between items-center pb-3 border-b border-slate-100">
+              <h3 className="text-lg font-black text-slate-900">
+                {isEditing ? "Edit Data Staff" : "Tambah Staff Baru"}
+              </h3>
               <button
+                type="button"
                 onClick={() => setShowModal(false)}
-                className="w-9 h-9 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center text-slate-600 transition cursor-pointer"
+                className="p-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-slate-600 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
-              {/* UPLOAD & PREVIEW FOTO */}
-              <div className="flex flex-col items-center gap-3 py-2">
-                <div className="w-24 h-24 rounded-full bg-slate-100 border-2 border-dashed border-slate-300 overflow-hidden flex items-center justify-center relative shadow-inner">
+            <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+              {/* Upload Foto */}
+              <div className="flex items-center gap-4">
+                <div className="w-16 h-16 rounded-2xl bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center shrink-0">
                   {formData.photoPreview ? (
                     <img
                       src={formData.photoPreview}
@@ -939,24 +902,29 @@ export default function StaffManagement() {
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <User className="w-10 h-10 text-slate-400" />
+                    <Camera className="w-6 h-6 text-slate-400" />
                   )}
                 </div>
-                <label className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold cursor-pointer transition shadow-sm inline-flex items-center gap-2">
-                  <Camera className="w-3.5 h-3.5 text-sky-200" /> Pilih Foto
-                  Perangkat
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={handleFileChange}
-                    className="hidden"
-                  />
-                </label>
+                <div className="space-y-1">
+                  <label className="inline-flex items-center gap-1.5 px-4 py-2 bg-neutral-900 hover:bg-black text-white rounded-xl font-bold cursor-pointer transition">
+                    <Camera className="w-3.5 h-3.5" />
+                    <span>Pilih Foto Profil</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleFileChange}
+                      className="hidden"
+                    />
+                  </label>
+                  <p className="text-[10px] text-slate-400">
+                    JPG/PNG maksimal 2MB.
+                  </p>
+                </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider font-extrabold text-slate-700 mb-1.5">
+                  <label className="block font-bold text-slate-700 mb-1">
                     Nama Lengkap
                   </label>
                   <input
@@ -966,13 +934,12 @@ export default function StaffManagement() {
                     onChange={(e) =>
                       setFormData({ ...formData, name: e.target.value })
                     }
-                    placeholder="Contoh: Budi Santoso"
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-600"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 font-semibold focus:outline-none focus:border-neutral-900"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider font-extrabold text-slate-700 mb-1.5">
-                    Username Masuk
+                  <label className="block font-bold text-slate-700 mb-1">
+                    Username Login
                   </label>
                   <input
                     type="text"
@@ -981,66 +948,32 @@ export default function StaffManagement() {
                     onChange={(e) =>
                       setFormData({ ...formData, username: e.target.value })
                     }
-                    placeholder="Contoh: kasir_budi"
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-600"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 font-semibold focus:outline-none focus:border-neutral-900"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider font-extrabold text-slate-700 mb-1.5">
-                    {isEditing ? "Kata Sandi Baru (Opsional)" : "Kata Sandi"}
+                  <label className="block font-bold text-slate-700 mb-1">
+                    {isEditing ? "Password Baru (Opsional)" : "Password Awal"}
                   </label>
                   <input
                     type="password"
                     required={!isEditing}
+                    placeholder={
+                      isEditing ? "Kosongkan jika tetap" : "••••••••"
+                    }
                     value={formData.password}
                     onChange={(e) =>
                       setFormData({ ...formData, password: e.target.value })
                     }
-                    placeholder={
-                      isEditing ? "Kosongkan jika tetap" : "••••••••"
-                    }
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-600"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 font-semibold focus:outline-none focus:border-neutral-900"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider font-extrabold text-slate-700 mb-1.5">
-                    Peran Akses (Role)
-                  </label>
-                  <select
-                    value={formData.role}
-                    onChange={(e) =>
-                      setFormData({ ...formData, role: e.target.value })
-                    }
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-600 cursor-pointer"
-                  >
-                    <option value="cashier">Cashier (Kasir)</option>
-                    <option value="kitchen">Kitchen (Dapur / KDS)</option>
-                    <option value="owner">Owner (Pemilik)</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-[11px] uppercase tracking-wider font-extrabold text-slate-700 mb-1.5">
-                    Posisi Kerja
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.position}
-                    onChange={(e) =>
-                      setFormData({ ...formData, position: e.target.value })
-                    }
-                    placeholder="Contoh: Kepala Kasir / Chef"
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-600"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[11px] uppercase tracking-wider font-extrabold text-slate-700 mb-1.5">
-                    No. Telepon / WhatsApp
+                  <label className="block font-bold text-slate-700 mb-1">
+                    No. Telepon
                   </label>
                   <input
                     type="text"
@@ -1048,35 +981,68 @@ export default function StaffManagement() {
                     onChange={(e) =>
                       setFormData({ ...formData, phone: e.target.value })
                     }
-                    placeholder="08123456789"
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-600"
+                    placeholder="08xxxxxxxxxx"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 font-semibold focus:outline-none focus:border-neutral-900"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider font-extrabold text-slate-700 mb-1.5">
-                    Gaji Pokok (Rupiah)
+                  <label className="block font-bold text-slate-700 mb-1">
+                    Role Akses
+                  </label>
+                  <select
+                    value={formData.role}
+                    onChange={(e) =>
+                      setFormData({ ...formData, role: e.target.value })
+                    }
+                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 font-semibold focus:outline-none focus:border-neutral-900 cursor-pointer"
+                  >
+                    <option value="cashier">Cashier (Kasir)</option>
+                    <option value="kitchen">Kitchen (Dapur)</option>
+                    <option value="owner">Owner</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block font-bold text-slate-700 mb-1">
+                    Posisi Jabatan
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.position}
+                    onChange={(e) =>
+                      setFormData({ ...formData, position: e.target.value })
+                    }
+                    placeholder="Kasir / Koki / Pelayan"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 font-semibold focus:outline-none focus:border-neutral-900"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block font-bold text-slate-700 mb-1">
+                    Gaji Pokok
                   </label>
                   <input
                     type="text"
                     value={formData.baseSalary}
                     onChange={handleSalaryInput}
                     placeholder="Rp 3.000.000"
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-black text-slate-900 focus:outline-none focus:border-blue-600"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 font-mono font-bold focus:outline-none focus:border-neutral-900"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider font-extrabold text-slate-700 mb-1.5">
-                    Jadwal Shift Kerja
+                  <label className="block font-bold text-slate-700 mb-1">
+                    Jadwal Shift
                   </label>
                   <select
                     value={formData.shift}
                     onChange={(e) =>
                       setFormData({ ...formData, shift: e.target.value })
                     }
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-600 cursor-pointer"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 font-semibold focus:outline-none focus:border-neutral-900 cursor-pointer"
                   >
                     <option value="Pagi (08:00 - 16:00)">
                       Pagi (08:00 - 16:00)
@@ -1091,19 +1057,19 @@ export default function StaffManagement() {
                 </div>
               </div>
 
-              <div className="flex gap-3 pt-4 border-t border-slate-100">
+              <div className="flex gap-3 pt-3">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-3.5 rounded-2xl text-xs font-bold transition cursor-pointer"
+                  className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-3 rounded-2xl font-bold transition cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3.5 rounded-2xl text-xs font-bold transition shadow-lg shadow-blue-600/20 cursor-pointer"
+                  className="flex-1 bg-neutral-900 hover:bg-black text-white py-3 rounded-2xl font-bold transition cursor-pointer shadow-lg shadow-neutral-900/20"
                 >
-                  {isEditing ? "Simpan Perubahan" : "Tambah Staff"}
+                  {isEditing ? "Simpan Perubahan" : "Tambahkan Staff"}
                 </button>
               </div>
             </form>
@@ -1111,282 +1077,20 @@ export default function StaffManagement() {
         </div>
       )}
 
-      {/* MODAL REKAP ABSENSI BULANAN DENGAN EKSPOR */}
-      {showAttendanceModal && attendanceStaff && (
-        <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-white border border-slate-200 rounded-[2.5rem] p-6 lg:p-8 w-full max-w-lg space-y-6 shadow-2xl max-h-[85vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 overflow-hidden flex items-center justify-center">
-                  {attendanceStaff.photo ? (
-                    <img
-                      src={attendanceStaff.photo}
-                      alt={attendanceStaff.name}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <User className="w-6 h-6 text-blue-600" />
-                  )}
-                </div>
-                <div>
-                  <h3 className="text-base font-black text-slate-900">
-                    {attendanceStaff.name}
-                  </h3>
-                  <p className="text-xs text-slate-500 font-medium">
-                    Rekapitulasi Absensi Bulanan
-                  </p>
-                </div>
-              </div>
-              <button
-                onClick={() => setShowAttendanceModal(false)}
-                className="w-9 h-9 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center text-slate-600 transition cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="flex-1">
-                  <label className="block text-[11px] uppercase tracking-wider font-extrabold text-slate-700 mb-1.5">
-                    Pilih Bulan Rekap
-                  </label>
-                  <input
-                    type="month"
-                    value={selectedAttendanceMonth}
-                    onChange={(e) => setSelectedAttendanceMonth(e.target.value)}
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-600 transition"
-                  />
-                </div>
-                <div className="pt-5">
-                  <button
-                    type="button"
-                    onClick={() => exportAttendanceReport(attendanceStaff)}
-                    className="px-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-black transition inline-flex items-center gap-2 shadow-sm cursor-pointer"
-                    title="Ekspor ke CSV / Excel"
-                  >
-                    <Download className="w-4 h-4" /> Ekspor
-                  </button>
-                </div>
-              </div>
-
-              {(() => {
-                const filteredAttendance = (
-                  attendanceStaff.attendance || []
-                ).filter((item) => {
-                  if (!item.date) return false;
-                  return item.date.startsWith(selectedAttendanceMonth);
-                });
-
-                const totalHadir = filteredAttendance.filter(
-                  (i) => i.status === "Hadir",
-                ).length;
-                const totalIzin = filteredAttendance.filter(
-                  (i) => i.status === "Izin",
-                ).length;
-                const totalSakit = filteredAttendance.filter(
-                  (i) => i.status === "Sakit",
-                ).length;
-
-                return (
-                  <div className="space-y-4">
-                    <div className="grid grid-cols-3 gap-3">
-                      <div className="bg-emerald-50 border border-emerald-200/80 p-3.5 rounded-2xl text-center">
-                        <p className="text-[10px] font-black uppercase text-emerald-600">
-                          Hadir
-                        </p>
-                        <p className="text-lg font-black text-emerald-700">
-                          {totalHadir} Hari
-                        </p>
-                      </div>
-                      <div className="bg-amber-50 border border-amber-200/80 p-3.5 rounded-2xl text-center">
-                        <p className="text-[10px] font-black uppercase text-amber-600">
-                          Izin
-                        </p>
-                        <p className="text-lg font-black text-amber-700">
-                          {totalIzin} Hari
-                        </p>
-                      </div>
-                      <div className="bg-blue-50 border border-blue-200/80 p-3.5 rounded-2xl text-center">
-                        <p className="text-[10px] font-black uppercase text-blue-600">
-                          Sakit
-                        </p>
-                        <p className="text-lg font-black text-blue-700">
-                          {totalSakit} Hari
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
-                      {filteredAttendance.length > 0 ? (
-                        filteredAttendance.map((att, idx) => (
-                          <div
-                            key={idx}
-                            className="flex items-center justify-between bg-slate-50 px-4 py-3 rounded-2xl border border-slate-200/60 text-xs font-semibold"
-                          >
-                            <span className="text-slate-700">
-                              {new Date(att.date).toLocaleDateString("id-ID", {
-                                weekday: "long",
-                                day: "numeric",
-                                month: "short",
-                                year: "numeric",
-                              })}
-                            </span>
-                            <div className="flex items-center gap-2">
-                              <span className="text-[10px] text-slate-400 font-mono">
-                                In: {att.checkIn || "-"} | Out:{" "}
-                                {att.checkOut || "-"}
-                              </span>
-                              <span
-                                className={`px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider ${
-                                  att.status === "Hadir"
-                                    ? "bg-emerald-100 text-emerald-800"
-                                    : att.status === "Izin"
-                                      ? "bg-amber-100 text-amber-800"
-                                      : "bg-blue-100 text-blue-800"
-                                }`}
-                              >
-                                {att.status}
-                              </span>
-                            </div>
-                          </div>
-                        ))
-                      ) : (
-                        <div className="text-center py-10 text-slate-400 font-medium text-xs">
-                          Tidak ada catatan absensi pada bulan{" "}
-                          {selectedAttendanceMonth}.
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                );
-              })()}
-            </div>
-
-            <button
-              onClick={() => setShowAttendanceModal(false)}
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3.5 rounded-2xl text-xs font-bold transition shadow-lg shadow-blue-600/20 cursor-pointer"
-            >
-              Tutup
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* MODAL RIWAYAT SLIP GAJI */}
-      {showHistoryModal && historyStaff && (
-        <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-white border border-slate-200 rounded-[2.5rem] p-6 lg:p-8 w-full max-w-lg space-y-6 shadow-2xl max-h-[85vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 overflow-hidden flex items-center justify-center">
-                  {historyStaff.photo ? (
-                    <img
-                      src={historyStaff.photo}
-                      alt={historyStaff.name}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <User className="w-6 h-6 text-blue-600" />
-                  )}
-                </div>
-                <div>
-                  <h3 className="text-base font-black text-slate-900">
-                    {historyStaff.name}
-                  </h3>
-                  <p className="text-xs text-slate-500 font-medium">
-                    Riwayat Slip Gaji Bulanan
-                  </p>
-                </div>
-              </div>
-              <button
-                onClick={() => setShowHistoryModal(false)}
-                className="w-9 h-9 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center text-slate-600 transition cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="space-y-3">
-              {historyStaff.payrollHistory &&
-              historyStaff.payrollHistory.length > 0 ? (
-                historyStaff.payrollHistory.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 space-y-2"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-black text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg">
-                        Periode: {item.month}
-                      </span>
-                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full uppercase">
-                        {item.status || "Lunas"}
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-3 gap-2 text-xs font-semibold pt-1">
-                      <div>
-                        <p className="text-[10px] text-slate-400">Gaji Pokok</p>
-                        <p className="text-slate-700">
-                          {formatRupiah(item.baseSalary)}
-                        </p>
-                      </div>
-                      <div>
-                        <p className="text-[10px] text-slate-400">Bonus</p>
-                        <p className="text-emerald-600">
-                          +{formatRupiah(item.bonus)}
-                        </p>
-                      </div>
-                      <div>
-                        <p className="text-[10px] text-slate-400">Potongan</p>
-                        <p className="text-red-500">
-                          -{formatRupiah(item.deduction)}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-500">
-                        Total Diterima:
-                      </span>
-                      <span className="text-sm font-black text-emerald-600 font-mono">
-                        {formatRupiah(item.totalPaid)}
-                      </span>
-                    </div>
-                  </div>
-                ))
-              ) : (
-                <div className="text-center py-12 text-slate-400 font-medium text-xs">
-                  Belum ada riwayat penggajian untuk pegawai ini.
-                </div>
-              )}
-            </div>
-
-            <button
-              onClick={() => setShowHistoryModal(false)}
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3.5 rounded-2xl text-xs font-bold transition shadow-lg shadow-blue-600/20 cursor-pointer"
-            >
-              Tutup
-            </button>
-          </div>
-        </div>
-      )}
-
       {/* MODAL KONFIRMASI HAPUS */}
-      {showDeleteModal && (
-        <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-[2.5rem] p-6 w-full max-w-sm space-y-5 shadow-2xl text-center animate-fadeIn">
+      {showDeleteModal && deleteTarget && (
+        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 rounded-3xl p-6 w-full max-w-sm space-y-5 shadow-2xl text-center">
             <div className="w-12 h-12 bg-red-50 text-red-600 rounded-2xl mx-auto flex items-center justify-center">
               <AlertTriangle className="w-6 h-6" />
             </div>
             <div className="space-y-1">
               <h3 className="text-base font-bold text-slate-900">
-                Hapus Akun Staff Ini?
+                Hapus Akun {deleteTarget.name}?
               </h3>
               <p className="text-xs text-slate-500">
-                Pengguna{" "}
-                <span className="font-bold text-slate-800">
-                  @{deleteTarget?.username}
-                </span>{" "}
-                tidak akan dapat lagi masuk ke dalam sistem.
+                Tindakan ini tidak dapat dibatalkan. Semua data terkait akun
+                staff ini akan dihapus.
               </p>
             </div>
             <div className="flex gap-3 pt-2">
@@ -1400,7 +1104,7 @@ export default function StaffManagement() {
               <button
                 type="button"
                 onClick={handleDelete}
-                className="flex-1 bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl text-xs font-bold transition shadow-sm cursor-pointer"
+                className="flex-1 bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl text-xs font-bold transition cursor-pointer"
               >
                 Ya, Hapus
               </button>
@@ -1409,31 +1113,30 @@ export default function StaffManagement() {
         </div>
       )}
 
-      {/* MODAL PROSES GAJI (PAYROLL) DENGAN LEMBUR OTOMATIS */}
+      {/* MODAL PROSES PENGGAJIAN */}
       {showPayrollModal && activeStaff && (
-        <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-fadeIn">
-          <div className="bg-white border border-slate-200 rounded-[2.5rem] p-6 lg:p-8 w-full max-w-md space-y-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 rounded-3xl w-full max-w-md p-6 sm:p-8 shadow-2xl space-y-5">
+            <div className="flex justify-between items-center pb-3 border-b border-slate-100">
               <div>
-                <h3 className="text-lg font-black text-slate-900">
-                  Bayar Gaji: {activeStaff.name}
+                <h3 className="text-base font-black text-slate-900">
+                  Proses Penggajian
                 </h3>
-                <p className="text-xs text-slate-500 font-medium">
-                  Kalkulasi gaji pokok, lembur otomatis, dan potongan kasbon.
-                </p>
+                <p className="text-xs text-slate-500">{activeStaff.name}</p>
               </div>
               <button
+                type="button"
                 onClick={() => setShowPayrollModal(false)}
-                className="w-9 h-9 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center text-slate-600 transition cursor-pointer"
+                className="p-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-slate-600 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleProcessPayroll} className="space-y-4">
+            <form onSubmit={handleProcessPayroll} className="space-y-4 text-xs">
               <div>
-                <label className="block text-[11px] uppercase tracking-wider font-extrabold text-slate-700 mb-1.5">
-                  Periode Bulan
+                <label className="block font-bold text-slate-700 mb-1">
+                  Bulan Gaji
                 </label>
                 <input
                   type="month"
@@ -1442,29 +1145,59 @@ export default function StaffManagement() {
                   onChange={(e) =>
                     setPayrollData({ ...payrollData, month: e.target.value })
                   }
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-900 focus:outline-none focus:border-blue-600 transition"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 font-semibold focus:outline-none focus:border-neutral-900"
                 />
               </div>
 
-              <div>
-                <label className="block text-[11px] uppercase tracking-wider font-extrabold text-slate-700 mb-1.5">
-                  Gaji Pokok
-                </label>
-                <input
-                  type="text"
-                  disabled
-                  value={formatRupiah(activeStaff.baseSalary)}
-                  className="w-full px-4 py-3 bg-slate-100 border border-slate-200 rounded-2xl text-xs font-black text-slate-500 cursor-not-allowed"
-                />
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex justify-between items-center">
+                <span className="font-bold text-slate-600">Gaji Pokok</span>
+                <span className="font-black text-slate-900">
+                  {formatRupiah(activeStaff.baseSalary)}
+                </span>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider font-extrabold text-slate-700 mb-1.5">
+                  <label className="block font-bold text-slate-700 mb-1">
+                    Bonus (Rp)
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    value={payrollData.bonus}
+                    onChange={(e) =>
+                      setPayrollData({ ...payrollData, bonus: e.target.value })
+                    }
+                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 font-semibold focus:outline-none focus:border-neutral-900"
+                  />
+                </div>
+                <div>
+                  <label className="block font-bold text-slate-700 mb-1">
+                    Potongan (Rp)
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    value={payrollData.deduction}
+                    onChange={(e) =>
+                      setPayrollData({
+                        ...payrollData,
+                        deduction: e.target.value,
+                      })
+                    }
+                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 font-semibold focus:outline-none focus:border-neutral-900"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-bold text-slate-700 mb-1">
                     Jam Lembur
                   </label>
                   <input
                     type="number"
+                    min="0"
                     value={payrollData.overtimeHours}
                     onChange={(e) =>
                       setPayrollData({
@@ -1472,16 +1205,16 @@ export default function StaffManagement() {
                         overtimeHours: e.target.value,
                       })
                     }
-                    placeholder="0"
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-black text-slate-900 focus:outline-none focus:border-blue-600"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 font-semibold focus:outline-none focus:border-neutral-900"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider font-extrabold text-slate-700 mb-1.5">
-                    Tarif / Jam (Rp)
+                  <label className="block font-bold text-slate-700 mb-1">
+                    Tarif/Jam (Rp)
                   </label>
                   <input
                     type="number"
+                    min="0"
                     value={payrollData.overtimePayRate}
                     onChange={(e) =>
                       setPayrollData({
@@ -1489,75 +1222,167 @@ export default function StaffManagement() {
                         overtimePayRate: e.target.value,
                       })
                     }
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-black text-slate-900 focus:outline-none focus:border-blue-600"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 font-semibold focus:outline-none focus:border-neutral-900"
                   />
                 </div>
               </div>
 
-              <div>
-                <label className="block text-[11px] uppercase tracking-wider font-extrabold text-slate-700 mb-1.5">
-                  Bonus Tambahan Lainnya (Opsional)
-                </label>
-                <input
-                  type="number"
-                  value={payrollData.bonus}
-                  onChange={(e) =>
-                    setPayrollData({ ...payrollData, bonus: e.target.value })
-                  }
-                  placeholder="0"
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-black text-slate-900 focus:outline-none focus:border-blue-600 transition"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[11px] uppercase tracking-wider font-extrabold text-slate-700 mb-1.5">
-                  Potongan / Kasbon (Opsional)
-                </label>
-                <input
-                  type="number"
-                  value={payrollData.deduction}
-                  onChange={(e) =>
-                    setPayrollData({
-                      ...payrollData,
-                      deduction: e.target.value,
-                    })
-                  }
-                  placeholder="0"
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-black text-slate-900 focus:outline-none focus:border-blue-600 transition"
-                />
-              </div>
-
-              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 space-y-1">
-                <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">
-                  Total Bersih yang Dibayarkan (Termasuk Lembur)
+              <div className="bg-neutral-900 text-white rounded-2xl p-4 flex justify-between items-center">
+                <span className="font-bold text-neutral-300">
+                  Total Diterima
                 </span>
-                <h4 className="text-lg font-black text-emerald-600 font-mono">
-                  {formatRupiah(
-                    (activeStaff.baseSalary || 0) +
-                      Number(payrollData.overtimeHours || 0) *
-                        Number(payrollData.overtimePayRate || 0) +
-                      (Number(payrollData.bonus) || 0) -
-                      (Number(payrollData.deduction) || 0),
-                  )}
-                </h4>
+                <span className="text-base font-black text-emerald-400">
+                  {formatRupiah(estimatedPayrollTotal)}
+                </span>
               </div>
 
-              <div className="flex gap-3 pt-4 border-t border-slate-100">
-                <button
-                  type="button"
-                  onClick={() => setShowPayrollModal(false)}
-                  className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-3.5 rounded-2xl text-xs font-bold transition cursor-pointer"
-                >
-                  Batal
-                </button>
-                <button
-                  type="submit"
-                  className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3.5 rounded-2xl text-xs font-bold transition shadow-lg shadow-blue-600/20 cursor-pointer"
-                >
-                  Selesaikan Pembayaran
-                </button>
-              </div>
+              <button
+                type="submit"
+                className="w-full bg-neutral-900 hover:bg-black text-white py-3.5 rounded-2xl font-bold transition cursor-pointer shadow-lg shadow-neutral-900/20"
+              >
+                Simpan & Catat Slip Gaji
+              </button>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL RIWAYAT SLIP GAJI */}
+      {showHistoryModal && historyStaff && (
+        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 rounded-3xl w-full max-w-lg max-h-[85vh] overflow-y-auto p-6 space-y-5 shadow-2xl">
+            <div className="flex justify-between items-center pb-3 border-b border-slate-100">
+              <div>
+                <h3 className="text-base font-black text-slate-900">
+                  Riwayat Slip Gaji
+                </h3>
+                <p className="text-xs text-slate-500">{historyStaff.name}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowHistoryModal(false)}
+                className="p-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-slate-600 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {(historyStaff.payrollHistory || []).length === 0 ? (
+              <p className="text-center text-xs text-slate-400 py-10">
+                Belum ada riwayat slip gaji untuk pegawai ini.
+              </p>
+            ) : (
+              <div className="space-y-3">
+                {historyStaff.payrollHistory.map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs space-y-1.5"
+                  >
+                    <div className="flex justify-between font-black text-slate-900">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Calendar className="w-3.5 h-3.5 text-neutral-700" />
+                        {item.month || "-"}
+                      </span>
+                      <span className="text-emerald-600">
+                        {formatRupiah(
+                          (item.baseSalary || 0) +
+                            (item.bonus || 0) -
+                            (item.deduction || 0),
+                        )}
+                      </span>
+                    </div>
+                    <div className="flex justify-between text-slate-500">
+                      <span>Pokok: {formatRupiah(item.baseSalary)}</span>
+                      <span>Bonus: {formatRupiah(item.bonus)}</span>
+                      <span>Potongan: {formatRupiah(item.deduction)}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* MODAL RIWAYAT ABSENSI BULANAN */}
+      {showAttendanceModal && attendanceStaff && (
+        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 rounded-3xl w-full max-w-xl max-h-[85vh] overflow-y-auto p-6 space-y-5 shadow-2xl">
+            <div className="flex justify-between items-center pb-3 border-b border-slate-100">
+              <div className="flex items-center gap-2.5">
+                <CalendarCheck className="w-5 h-5 text-neutral-900" />
+                <div>
+                  <h3 className="text-base font-black text-slate-900">
+                    Rekap Absensi Bulanan
+                  </h3>
+                  <p className="text-xs text-slate-500">
+                    {attendanceStaff.name}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowAttendanceModal(false)}
+                className="p-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-slate-600 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between gap-3">
+              <input
+                type="month"
+                value={selectedAttendanceMonth}
+                onChange={(e) => setSelectedAttendanceMonth(e.target.value)}
+                className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-neutral-900"
+              />
+              <button
+                type="button"
+                onClick={() => exportAttendanceReport(attendanceStaff)}
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-neutral-900 hover:bg-black text-white rounded-xl text-xs font-bold cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" /> Export CSV
+              </button>
+            </div>
+
+            {(attendanceStaff.attendance || []).length === 0 ? (
+              <p className="text-center text-xs text-slate-400 py-10">
+                Belum ada catatan absensi.
+              </p>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr className="bg-slate-50 border-b border-slate-200 text-[10px] font-black uppercase text-slate-500">
+                      <th className="py-2.5 px-3">Tanggal</th>
+                      <th className="py-2.5 px-3">Masuk</th>
+                      <th className="py-2.5 px-3">Keluar</th>
+                      <th className="py-2.5 px-3">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {(attendanceStaff.attendance || [])
+                      .filter(
+                        (att) =>
+                          !selectedAttendanceMonth ||
+                          (att.date || "").startsWith(selectedAttendanceMonth),
+                      )
+                      .map((att, idx) => (
+                        <tr key={idx}>
+                          <td className="py-2.5 px-3 font-mono">
+                            {att.date?.slice(0, 10) || "-"}
+                          </td>
+                          <td className="py-2.5 px-3">{att.checkIn || "-"}</td>
+                          <td className="py-2.5 px-3">{att.checkOut || "-"}</td>
+                          <td className="py-2.5 px-3 font-bold">
+                            {att.status || "-"}
+                          </td>
+                        </tr>
+                      ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
         </div>
       )}
